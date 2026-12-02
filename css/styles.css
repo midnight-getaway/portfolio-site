@@ -176,7 +176,8 @@ body {
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";   /* Inter: cleaner alternate letterforms */
-  overflow-x: hidden;
+  /* No overflow rule here: overflow on <body> would break the sticky header.
+     html { overflow-x: clip } already stops sideways scrolling. */
 }
 
 img { display: block; max-width: 100%; height: auto; }
