@@ -43,6 +43,15 @@
     var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // Share the header's real height with the CSS (scroll-padding-top), so
+    // keyboard focus never lands underneath it. It grows when the nav wraps.
+    var setHeaderHeight = function () {
+      document.documentElement.style.setProperty("--header-live", header.offsetHeight + "px");
+    };
+    setHeaderHeight();
+    if ("ResizeObserver" in window) { new ResizeObserver(setHeaderHeight).observe(header); }
+    else { window.addEventListener("resize", setHeaderHeight); }
   }
 
 
