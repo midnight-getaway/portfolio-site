@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keady Van Zandt | Product, UX Research &amp; Project Management</title>
-<meta name="description" content="Portfolio of Keady Van Zandt. Products that start with people. And end a little sweeter.">
+<title>Keady Van Zandt | UX &amp; Project Management</title>
+<meta name="description" content="Portfolio of Keady Van Zandt, UX and project management. Remote or Capital Region, NY.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <!-- Link previews (LinkedIn, Slack, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keady Van Zandt">
-<meta property="og:title" content="Keady Van Zandt | Product, UX Research &amp; Project Management">
-<meta property="og:description" content="Portfolio of Keady Van Zandt. Products that start with people. And end a little sweeter.">
+<meta property="og:title" content="Keady Van Zandt | UX &amp; Project Management">
+<meta property="og:description" content="Portfolio of Keady Van Zandt, UX and project management. Remote or Capital Region, NY.">
 <meta property="og:url" content="https://midnight-getaway.github.io/portfolio-site/">
 <meta property="og:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keady Van Zandt: Products that start with people. And end a little sweeter.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Keady Van Zandt | Product, UX Research &amp; Project Management">
-<meta name="twitter:description" content="Portfolio of Keady Van Zandt. Products that start with people. And end a little sweeter.">
+<meta name="twitter:title" content="Keady Van Zandt | UX &amp; Project Management">
+<meta name="twitter:description" content="Portfolio of Keady Van Zandt, UX and project management. Remote or Capital Region, NY.">
 <meta name="twitter:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
 <script>
   /* Runs before the page appears. Turns on animations, and if you arrived
@@ -51,11 +51,10 @@
   <div class="container">
     <a class="brand" href="index.html">
       <span class="brand-photo"><img src="images/headshot-web.jpg" alt="" width="42" height="42"></span>
-      Keady Van Zandt
+      <span class="brand-name">Keady Van Zandt</span>
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="#work">Work</a>
-      <!-- Hidden until Playground has real content: <a href="playground.html">Playground</a> -->
       <a href="#contact">Contact</a>
       <!-- Put your resume PDF in the assets folder and name it Resume.pdf -->
       <a class="btn btn-sm" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -74,12 +73,12 @@
         <h1 id="hero-title" data-split>Hi, I'm Keady.</h1>
         <p class="tagline" data-reveal style="--d: 550ms">Products that start with people.<br>And end <em>a little sweeter.</em></p>
         <ul class="roles" data-reveal style="--d: 700ms" aria-label="What I do">
-          <li>Product</li>
+          <li>UX design</li>
           <li>UX research</li>
           <li>Project management</li>
-          <li>Customer success</li>
         </ul>
         <p class="intro" data-reveal style="--d: 820ms">I help teams understand their users, ship the right thing, and make sure people actually adopt it.</p>
+        <p class="availability" data-reveal style="--d: 880ms"><span class="availability-dot" aria-hidden="true"></span>Open to UX and project management roles · Remote or Clifton Park, NY</p>
         <div class="hero-actions" data-reveal style="--d: 950ms">
           <a class="btn" id="see-work" href="#work">See my work</a>
           <a class="btn btn-outline" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -119,21 +118,25 @@
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="container">
       <h2 class="section-title" id="work-title" data-reveal>Selected work</h2>
-      <p class="flavor-label" id="flavor-label" data-reveal style="--d: 100ms">Filter by type</p>
+      <!-- Filters are hidden while there are only 4 projects. To turn them back on,
+           delete the word "hidden" on the next line. -->
+      <div class="filters" hidden>
+        <p class="flavor-label" id="flavor-label" data-reveal style="--d: 100ms">Filter by type</p>
 
-      <!-- data-filter must match the words in each card's data-flavors -->
-      <div class="chips" id="flavor-chips" role="group" aria-labelledby="flavor-label">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="chip" type="button" data-filter="product" aria-pressed="false">Product</button>
-        <button class="chip" type="button" data-filter="design" aria-pressed="false">UX Design</button>
-        <button class="chip" type="button" data-filter="research" aria-pressed="false">UX Research</button>
-        <button class="chip" type="button" data-filter="pm" aria-pressed="false">Project Mgmt</button>
-        <button class="chip" type="button" data-filter="cs" aria-pressed="false">Customer Success</button>
+        <!-- data-filter must match the words in each card's data-flavors -->
+        <div class="chips" id="flavor-chips" role="group" aria-labelledby="flavor-label">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="product" aria-pressed="false">Product</button>
+          <button class="chip" type="button" data-filter="design" aria-pressed="false">UX Design</button>
+          <button class="chip" type="button" data-filter="research" aria-pressed="false">UX Research</button>
+          <button class="chip" type="button" data-filter="pm" aria-pressed="false">Project Mgmt</button>
+          <!-- Hidden while no project is tagged cs: <button class="chip" type="button" data-filter="cs" aria-pressed="false">Customer Success</button> -->
+        </div>
+
+        <!-- Filled in by js/main.js; role="status" makes screen readers announce each change -->
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 4 projects</p>
+        <p class="start-with" id="start-with"></p>
       </div>
-
-      <!-- Filled in by js/main.js; role="status" makes screen readers announce each change -->
-      <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 4 projects</p>
-      <p class="start-with" id="start-with"></p>
 
       <!-- Cards animate in on their own when this section scrolls into view (js/main.js) -->
       <div class="tray" id="tray">
@@ -146,37 +149,39 @@
             .card-tags   = the same categories as plain text labels (one <li> per category)
             .status-badge data-status="draft" = the "In progress" badge; delete the span when the case study is done
           -->
-          <article class="card" data-tone="pink" data-flavors="pm cs">
+
+
+          <article class="card" data-tone="grape" data-flavors="design pm">
             <div class="card-head">
               <span class="card-ball" aria-hidden="true"></span>
               <div>
-                <h3 class="card-title">Partner Platform Rollout</h3>
-                <p class="card-year">2026 <span class="status-badge" data-status="draft">In progress</span></p>
+                <h3 class="card-title">Civic Data Hub</h3>
+                <p class="card-year">2026</p>
                 <ul class="card-tags" aria-label="Categories">
+                  <li>UX design</li>
                   <li>Project management</li>
-                  <li>Customer success</li>
                 </ul>
               </div>
             </div>
-            <p class="card-headline">Getting nearly 1,000 agencies onto one ordering system</p>
-            <p class="card-meta">~1,000 agencies · training · full grant cycle</p>
-            <a class="card-link" href="case-partner-platform.html" data-bubble>Read case study<span class="sr-only">: Partner Platform Rollout</span> <span class="arrow" aria-hidden="true">→</span></a>
+            <p class="card-headline">Making New York's public data easy to explore</p>
+            <p class="card-meta">3 dashboards · 62 counties · team of 3</p>
+            <a class="card-link" href="case-civic-data-hub.html" data-bubble>View project<span class="sr-only">: Civic Data Hub</span> <span class="arrow" aria-hidden="true">→</span></a>
           </article>
 
-          <article class="card" data-tone="blue" data-flavors="product">
+          <article class="card" data-tone="pink" data-flavors="pm">
             <div class="card-head">
               <span class="card-ball" aria-hidden="true"></span>
               <div>
-                <h3 class="card-title">CRM to Power BI Pipeline</h3>
-                <p class="card-year">2026 <span class="status-badge" data-status="draft">In progress</span></p>
+                <h3 class="card-title">Echo Project Plan</h3>
+                <p class="card-year">2026</p>
                 <ul class="card-tags" aria-label="Categories">
-                  <li>Product</li>
+                  <li>Project management</li>
                 </ul>
               </div>
             </div>
-            <p class="card-headline">From CRM entry to dashboards leadership actually opens</p>
-            <p class="card-meta">Donor retention · total raised · campaign progress</p>
-            <a class="card-link" href="case-crm-power-bi.html" data-bubble>Read case study<span class="sr-only">: CRM to Power BI Pipeline</span> <span class="arrow" aria-hidden="true">→</span></a>
+            <p class="card-headline">Planning a nine-month app build from charter to launch</p>
+            <p class="card-meta">$375K budget · 12 stakeholders · WBS and Gantt</p>
+            <a class="card-link" href="case-echo.html" data-bubble>View project<span class="sr-only">: Echo Project Plan</span> <span class="arrow" aria-hidden="true">→</span></a>
           </article>
 
           <article class="card" data-tone="green" data-flavors="research">
@@ -184,7 +189,7 @@
               <span class="card-ball" aria-hidden="true"></span>
               <div>
                 <h3 class="card-title">Motivated Avoidance Study</h3>
-                <p class="card-year">2026 <span class="status-badge" data-status="draft">In progress</span></p>
+                <p class="card-year">2026</p>
                 <ul class="card-tags" aria-label="Categories">
                   <li>UX research</li>
                 </ul>
@@ -192,7 +197,7 @@
             </div>
             <p class="card-headline">Why people skip the chatbot even when they can use it</p>
             <p class="card-meta">3 automation experiences · survey design</p>
-            <a class="card-link" href="case-motivated-avoidance.html" data-bubble>Read case study<span class="sr-only">: Motivated Avoidance Study</span> <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="card-link" href="case-motivated-avoidance.html" data-bubble>View project<span class="sr-only">: Motivated Avoidance Study</span> <span class="arrow" aria-hidden="true">→</span></a>
           </article>
 
           <article class="card" data-tone="yellow" data-flavors="design">
@@ -200,17 +205,52 @@
               <span class="card-ball" aria-hidden="true"></span>
               <div>
                 <h3 class="card-title">Skylight</h3>
-                <p class="card-year">2026 <span class="status-badge" data-status="draft">In progress</span></p>
+                <p class="card-year">2026</p>
                 <ul class="card-tags" aria-label="Categories">
                   <li>UX design</li>
                 </ul>
               </div>
             </div>
             <p class="card-headline">A system that adapts to how teams actually work</p>
-            <p class="card-meta">Conceptual model · AI agents</p>
-            <a class="card-link" href="case-skylight.html" data-bubble>Read case study<span class="sr-only">: Skylight</span> <span class="arrow" aria-hidden="true">→</span></a>
+            <p class="card-meta">Conceptual model · heuristic evaluation · prototype</p>
+            <a class="card-link" href="case-skylight.html" data-bubble>View project<span class="sr-only">: Skylight</span> <span class="arrow" aria-hidden="true">→</span></a>
           </article>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== MORE PROJECTS ===== -->
+  <!-- Smaller projects, shown below Selected work. Copy an <article> to add one. -->
+  <section class="more" id="more" aria-labelledby="more-title">
+    <div class="container">
+      <h2 class="section-title" id="more-title" data-reveal>More projects</h2>
+      <div class="more-grid">
+
+        <article class="more-card" data-reveal>
+          <div class="frame is-compact"><img src="images/playground/budget-impact-calculator.jpg" alt="Budget and Impact Calculator showing entries for 120 people, 80 program hours, $15,000 spent over 10 weeks, and results including $125 cost per person and an estimated annual reach of 624 people" width="1280" height="952" loading="lazy"></div>
+          <h3 class="more-title">Budget &amp; Impact Calculator</h3>
+          <p class="more-meta">2026 · PHP, JavaScript, AJAX</p>
+          <p class="more-desc">Turns four program numbers into cost per person, weekly reach and an annual estimate for nonprofit staff.</p>
+          <p class="more-link"><a href="https://github.com/midnight-getaway/ajax-and-php-exercise" target="_blank" rel="noopener">View code<span class="sr-only"> for the Budget and Impact Calculator (opens GitHub in a new tab)</span></a></p>
+        </article>
+
+        <article class="more-card" data-reveal style="--d: 100ms">
+          <div class="frame is-compact"><img src="images/playground/we-will-get-by.jpg" alt="We Will Get By homepage: a banner photo of a community rally with the headline Empowering Local Voices and navigation for Events, Sign Up, News and Resources, and Stories" width="1101" height="744" loading="lazy"></div>
+          <h3 class="more-title">We Will Get By</h3>
+          <p class="more-meta">2025 · HTML, CSS, JavaScript</p>
+          <p class="more-desc">A community advocacy site with anonymous ways to share a story, for people who won't use their real name.</p>
+          <p class="more-link"><a href="https://midnight-getaway.github.io/WeWillGetBy/" target="_blank" rel="noopener">Visit site<span class="sr-only">: We Will Get By (opens in a new tab)</span></a></p>
+        </article>
+
+        <article class="more-card" data-reveal style="--d: 200ms">
+          <div class="frame is-compact"><img src="images/playground/stranded-frequency-ending.jpg" alt="Stranded Frequency ending screen: under the heading Signal Resolved and a teal waveform, Furcifer, a green pixel-art alien, appears beside the typed line: I lost everyone a while ago, and the universe feels so lonely." width="1600" height="900" loading="lazy"></div>
+          <h3 class="more-title">Stranded Frequency</h3>
+          <p class="more-meta">2026 · Unity · 48-hour game jam</p>
+          <p class="more-desc">A game built by a remote team in 48 hours. I ran project management and built the ending screen.</p>
+        </article>
+
       </div>
     </div>
   </section>
@@ -225,7 +265,7 @@
       </div>
       <div>
         <h2 class="section-title" id="contact-title" data-reveal style="--d: 150ms">Let's work together.</h2>
-        <p data-reveal style="--d: 250ms">I'm looking for product, UX, customer success and project management roles. If that sounds like your team, let's talk.</p>
+        <p data-reveal style="--d: 250ms">I'm looking for UX and project management roles, remote or in New York's Capital Region. If that sounds like your team, let's talk.</p>
         <div class="hero-actions" data-reveal style="--d: 350ms">
           <a class="btn" href="mailto:keadycvz@gmail.com">Email me</a>
           <a class="btn btn-outline" href="https://www.linkedin.com/in/keady-van-zandt/" target="_blank" rel="noopener">LinkedIn</a>

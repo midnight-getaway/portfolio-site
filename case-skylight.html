@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skylight | Keady Van Zandt</title>
-<meta name="description" content="A system that adapts to how teams actually work. A case study by Keady Van Zandt.">
+<meta name="description" content="A system that adapts to how teams actually work. A project by Keady Van Zandt.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Keady Van Zandt">
 <meta property="og:title" content="Skylight | Keady Van Zandt">
-<meta property="og:description" content="A system that adapts to how teams actually work. A case study by Keady Van Zandt.">
+<meta property="og:description" content="A system that adapts to how teams actually work. A project by Keady Van Zandt.">
 <meta property="og:url" content="https://midnight-getaway.github.io/portfolio-site/case-skylight.html">
 <meta property="og:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Keady Van Zandt: Products that start with people. And end a little sweeter.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Skylight | Keady Van Zandt">
-<meta name="twitter:description" content="A system that adapts to how teams actually work. A case study by Keady Van Zandt.">
+<meta name="twitter:description" content="A system that adapts to how teams actually work. A project by Keady Van Zandt.">
 <meta name="twitter:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
 <script>
   /* Runs before the page appears. Turns on animations, and if you arrived
@@ -51,11 +51,10 @@
   <div class="container">
     <a class="brand" href="index.html">
       <span class="brand-photo"><img src="images/headshot-web.jpg" alt="" width="42" height="42"></span>
-      Keady Van Zandt
+      <span class="brand-name">Keady Van Zandt</span>
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html#work" aria-current="true">Work</a>
-      <!-- Hidden until Playground has real content: <a href="playground.html">Playground</a> -->
       <a href="index.html#contact">Contact</a>
       <a class="btn btn-sm" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
@@ -69,80 +68,103 @@
     <a class="back-link" href="index.html#work" data-reveal="left"><span class="arrow" aria-hidden="true">←</span> All work</a>
 
     <h1 class="case-title"><span class="card-ball" aria-hidden="true"></span><span data-split>Skylight</span></h1>
-    <!-- Delete this badge when the case study is finished -->
-    <span class="status-badge" data-status="draft">In progress</span>
     <p class="case-sub" data-reveal style="--d: 250ms">A system that adapts to how teams actually work</p>
 
+    <!-- Summary for skimmers: the problem, my part and the outcome -->
+    <dl class="summary" data-reveal style="--d: 300ms">
+      <div><dt>Problem</dt><dd>Mid-size organizations juggle disconnected systems and pay consultants for simple workflow changes.</dd></div>
+      <div><dt>What I did</dt><dd>Designed an AI-native ERP concept: personas, a conceptual model, a heuristic evaluation and a Figma prototype.</dd></div>
+      <div><dt>Outcome</dt><dd>Three prototype flows across web and mobile, all 10 heuristics addressed, and 7 fixes made after clicking through it.</dd></div>
+    </dl>
+
     <dl class="facts">
-      <div class="fact" data-reveal style="--d: 350ms"><dt>Role</dt><dd>[My role]</dd></div>
-      <div class="fact" data-reveal style="--d: 450ms"><dt>Timeline</dt><dd>[Months / year]</dd></div>
-      <div class="fact" data-reveal style="--d: 550ms"><dt>Tools</dt><dd>[Design tools]</dd></div>
+      <div class="fact" data-reveal style="--d: 350ms"><dt>Role</dt><dd>UX designer (solo course project)</dd></div>
+      <div class="fact" data-reveal style="--d: 450ms"><dt>Timeline</dt><dd>Sep to Nov 2026 · CINF 302</dd></div>
+      <div class="fact" data-reveal style="--d: 550ms"><dt>Tools</dt><dd>Figma</dd></div>
     </dl>
 
     <figure class="figure case-hero" data-reveal="scale" style="--d: 500ms">
-      <!-- Swap the placeholder for your image, for example:
-           <img src="images/skylight-hero.jpg" alt="Describe what the screenshot shows">
-           Optional caption below the frame:
-           <figcaption class="caption">What the screenshot shows</figcaption>
-           or a note: <figcaption class="caption is-note">Data shown is illustrative.</figcaption> -->
       <div class="frame">
-        <div class="placeholder-img">Hero image / project screenshot</div>
+        <img src="images/skylight/skylight-cover.jpg" alt="Skylight prototype start screen with three flows: Denise, Finance Director; Marcus, Operations Manager; and Priya, IT Administrator" width="1600" height="1000">
       </div>
+      <figcaption class="caption">The prototype's starting hub. Each card opens one persona's flow.</figcaption>
     </figure>
 
     <section class="case-section" data-reveal>
       <h2>Problem</h2>
-      <p>[What was broken or missing, and who it affected. I'll lead with the result in one sentence, then add the context.]</p>
+      <p>Skylight is a concept for an AI-native ERP that lets mid-size organizations change the software to fit how they work, instead of paying consultants to do it.</p>
+      <p>Organizations of 200 to 2,000 people often run finance, HR, inventory and reporting in separate tools. Staff re-enter the same data, reconcile numbers by hand and wait on outside help for simple workflow changes. Established ERPs like NetSuite and Dynamics 365 connect the data, but their deep menus and dense screens rely on memory, which makes them slow to learn and easy to get wrong.</p>
     </section>
 
     <section class="case-section" data-reveal>
       <h2>Research</h2>
-      <p>[What I did to understand the people involved (interviews, surveys, data, observation) and what I learned.]</p>
+      <p>This was a course project for CINF 302, Human-Computer Interactive Design, so I built the model from requirements analysis and personas rather than interviews. I mapped functional, data, environmental and user requirements, then wrote three personas from different sectors to stress-test the idea:</p>
+      <ul>
+        <li><strong>Denise, Finance Director at a food bank.</strong> Board reports take two days of reconciling separate systems.</li>
+        <li><strong>Marcus, Operations Manager at a manufacturer.</strong> He's rarely at a desk, but approvals need one.</li>
+        <li><strong>Priya, IT Administrator at a healthcare network.</strong> She pays consultants for basic changes.</li>
+      </ul>
+      <p>Each persona got a scenario and a step-by-step use case, which later became the three prototype flows.</p>
     </section>
 
     <section class="case-section with-aside">
       <div data-reveal>
         <h2>Design decisions</h2>
-        <p>[The two or three key choices I made and why, each connected back to what I learned in research.]</p>
+        <p><strong>AI that shows its work.</strong> Agents act like teammates, but they draft first and check in before anything high-impact. AI answers lead with the result and keep their sources one click away, and every agent action lands in a visible activity log.</p>
+        <p><strong>Plain language for setup, not just for questions.</strong> Setup agents build workflows, dashboards and fields from a description, so Priya can add an approval step without a consultant. Before anything publishes, an impact summary shows what will change, like "Affects 3 departments and 42 open requests."</p>
+        <p><strong>Help where the work happens.</strong> Standard operating procedures (SOPs) open from small chips right next to the task, and Process capture turns something a person just did into an editable SOP. In Denise's flow, her report flags a program at 112% of budget, the SOP chip shows how to fix it with a transfer, and she records a new SOP for her team.</p>
       </div>
       <aside class="callout" data-reveal="right" style="--d: 150ms">
         <h3>Guiding principle</h3>
-        <p>[The principle that guided this decision, and in a sentence, how I applied it.]</p>
+        <p><strong>Trust should be easy to check.</strong> Nothing high-impact runs without the person seeing it first: agents preview, confirm and log each step, and any change can be undone or reverted in one step.</p>
       </aside>
     </section>
 
+    <section class="case-section" data-reveal>
+      <h2>Evaluation</h2>
+      <p>I evaluated the model against Nielsen's 10 usability heuristics and gave each one a concrete fix. The biggest gap was error recovery, which the original model didn't cover at all. The prototype added plain-language errors with a cause and a next step: "Order not placed: price rose 12%, over your limit."</p>
+      <p>Building the screens surfaced problems the documents hid. There was no way to move between personas, the AI color matched the warning color so AI content looked like an error, and some colors were typed in by hand, which broke dark mode. I fixed each one: a flow switcher on every screen, separate colors for warnings and AI, and every color moved into shared tokens.</p>
+    </section>
+
     <section class="case-section">
-      <h2 data-reveal>Results</h2>
-      <!-- Numbers like "~1,000" count up when they scroll into view.
-           Metric ideas hiring managers look for: adoption rate, time to onboard,
-           training completion, support tickets reduced, time saved, active users. -->
+      <h2 data-reveal>Outcome</h2>
       <div class="stats">
-        <div class="stat" data-reveal style="--d: 0ms"><span class="stat-num">XX</span><span class="stat-label">[metric label]</span></div>
-        <div class="stat" data-reveal style="--d: 120ms"><span class="stat-num">XX%</span><span class="stat-label">[metric label]</span></div>
-        <div class="stat" data-reveal style="--d: 240ms"><span class="stat-num">XX hrs</span><span class="stat-label">[metric label]</span></div>
+        <div class="stat" data-reveal style="--d: 0ms"><span class="stat-num">3</span><span class="stat-label">persona flows prototyped, web and mobile</span></div>
+        <div class="stat" data-reveal style="--d: 120ms"><span class="stat-num">10</span><span class="stat-label">usability heuristics applied, each with a fix</span></div>
+        <div class="stat" data-reveal style="--d: 240ms"><span class="stat-num">7</span><span class="stat-label">fixes made after clicking through the prototype</span></div>
       </div>
     </section>
 
     <section class="case-section">
       <h2 data-reveal>Final design</h2>
-      <div class="gallery">
-        <!-- Swap each placeholder for <img src="images/skylight-1.jpg" alt="...">; captions are optional -->
-        <figure class="figure" data-reveal>
-          <div class="frame"><div class="placeholder-img">Final design image 1</div></div>
-        </figure>
-        <figure class="figure" data-reveal style="--d: 100ms">
-          <div class="frame"><div class="placeholder-img">Final design image 2</div></div>
-        </figure>
-      </div>
+      <!-- Each image links to its full-size file so the small text is readable -->
+      <figure class="figure" data-reveal>
+        <div class="frame is-compact">
+          <a class="image-link" href="images/skylight/skylight-marcus-mobile-flow.jpg"><img src="images/skylight/skylight-marcus-mobile-flow.jpg" alt="Seven mobile screens from Marcus's flow: a low-stock alert with swipe to approve, the approved order, describing a new agent, reviewing its steps and limits, the agent running, a blocked order explained in plain language, and the related SOP" width="2400" height="888"></a>
+        </div>
+        <figcaption class="caption">Marcus's mobile flow, from a low-stock alert to a reorder agent and a blocked order. Each screen has a design note naming the heuristic it applies. Select the image to view it full size.</figcaption>
+      </figure>
+      <figure class="figure" data-reveal>
+        <div class="frame is-compact">
+          <a class="image-link" href="images/skylight/skylight-user-flows.jpg"><img src="images/skylight/skylight-user-flows.jpg" alt="User flow map with one lane each for Denise, Marcus and Priya, showing the main path across the top and alternate paths below" width="2000" height="941"></a>
+        </div>
+        <figcaption class="caption">All three flows: the main path across the top of each lane, other paths underneath.</figcaption>
+      </figure>
+      <figure class="figure" data-reveal>
+        <div class="frame is-compact">
+          <a class="image-link" href="images/skylight/skylight-design-rationale.jpg"><img src="images/skylight/skylight-design-rationale.jpg" alt="Design rationale table listing each of Nielsen's 10 heuristics, what Skylight does about it and where to see it, plus notes on icons, metaphors and accessibility" width="1563" height="1600" loading="lazy"></a>
+        </div>
+        <figcaption class="caption">The design rationale: each heuristic, what Skylight does about it and where to see it in the prototype.</figcaption>
+      </figure>
     </section>
 
     <section class="case-section" data-reveal>
       <h2>What I'd do next</h2>
-      <p>[What I would test, change or measure if I had more time.]</p>
+      <p>Test it with people. I'd run a cognitive walkthrough of each flow as Denise, Marcus and Priya, then check whether people notice the SOP chip without being told, whether they use the swipe or the Approve button more, and how much editing a Process capture draft needs before it's usable. I'd also prototype what I left out: barcode scanning, receipt photos, invoice e-signing and guided import from older systems.</p>
     </section>
 
     <nav class="next-project" aria-label="Next project" data-reveal>
-      <a href="case-partner-platform.html" data-bubble data-tone="pink">Next project: Partner Platform Rollout <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="case-civic-data-hub.html" data-bubble data-tone="grape">Next project: Civic Data Hub <span class="arrow" aria-hidden="true">→</span></a>
     </nav>
 
   </div>
