@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Project Plan | Keady Van Zandt</title>
+<meta name="description" content="Planning a nine-month app build from charter to launch. A project by Keady Van Zandt.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Link previews (LinkedIn, Slack, iMessage, etc.) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keady Van Zandt">
+<meta property="og:title" content="Echo Project Plan | Keady Van Zandt">
+<meta property="og:description" content="Planning a nine-month app build from charter to launch. A project by Keady Van Zandt.">
+<meta property="og:url" content="https://midnight-getaway.github.io/portfolio-site/case-echo.html">
+<meta property="og:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keady Van Zandt: Products that start with people. And end a little sweeter.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Echo Project Plan | Keady Van Zandt">
+<meta name="twitter:description" content="Planning a nine-month app build from charter to launch. A project by Keady Van Zandt.">
+<meta name="twitter:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<script>
+  /* Runs before the page appears. Turns on animations, and if you arrived
+     through a bubble, covers the page so the bubble can pop. Keep this on every page. */
+  (function (d) {
+    d.classList.add("js");
+    try {
+      var c = sessionStorage.getItem("kv-bubble");
+      if (c && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("is-arriving");
+        d.style.setProperty("--arrive", "var(--gum-" + c + ")");
+      } else if (c) { sessionStorage.removeItem("kv-bubble"); }
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js" defer></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-photo"><img src="images/headshot-web.jpg" alt="" width="42" height="42"></span>
+      <span class="brand-name">Keady Van Zandt</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work" aria-current="true">Work</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn btn-sm" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<!-- data-tone sets this page's decorative gumball color (grape, blue, green, yellow, pink, white, red or orange). Keep it the same as this project's card. -->
+<main id="main" class="case" data-tone="pink">
+  <div class="container narrow">
+
+    <a class="back-link" href="index.html#work" data-reveal="left"><span class="arrow" aria-hidden="true">←</span> All work</a>
+
+    <h1 class="case-title"><span class="card-ball" aria-hidden="true"></span><span data-split>Echo Project Plan</span></h1>
+    <p class="case-sub" data-reveal style="--d: 250ms">Planning a nine-month app build from charter to launch</p>
+
+    <!-- Summary for skimmers: the problem, my part and the outcome -->
+    <dl class="summary" data-reveal style="--d: 300ms">
+      <div><dt>Problem</dt><dd>Turn an idea for a language-learning widget into a plan a client could approve.</dd></div>
+      <div><dt>What I did</dt><dd>As project manager, wrote the charter, stakeholder register, work breakdown structure, schedule and change control process.</dd></div>
+      <div><dt>Outcome</dt><dd>A nine-month, $375,000 plan that tests the riskiest assumptions first and protects launch with an app store buffer.</dd></div>
+    </dl>
+
+    <dl class="facts">
+      <div class="fact" data-reveal style="--d: 350ms"><dt>Role</dt><dd>Project manager (simulated client engagement)</dd></div>
+      <div class="fact" data-reveal style="--d: 450ms"><dt>Timeline</dt><dd>Jul 2026 · CINF 305</dd></div>
+      <div class="fact" data-reveal style="--d: 550ms"><dt>Tools</dt><dd>Project charter · WBS · Gantt chart</dd></div>
+    </dl>
+
+    <figure class="figure case-hero" data-reveal="scale" style="--d: 500ms">
+      <div class="frame is-compact">
+        <a class="image-link" href="images/echo/echo-gantt.jpg"><img src="images/echo/echo-gantt.jpg" alt="Gantt chart of the Echo project from September 2026 to June 2027: discovery, design, four development sprints, native-speaker recording and content loading in parallel, QA, closed beta, app store submission, launch and a 30-day review" width="2000" height="982"></a>
+      </div>
+      <figcaption class="caption">The project schedule. Development and content work run in parallel, with a three-week buffer before launch for app store review.</figcaption>
+    </figure>
+
+    <section class="case-section" data-reveal>
+      <h2>Problem</h2>
+      <p>For CINF 305, Project Management, I planned a nine-month, $375,000 build of Echo, a language-learning widget, as the project manager for a fictional client.</p>
+      <p>Word-of-the-day widgets show one random word and stop there. Echo would show the word a learner is about to forget, play a native speaker saying it and let them record themselves in one tap, all from the home screen. It would launch in Swahili, Haitian Creole and Sinhala, languages with tens of millions of speakers that big language apps largely skip. My job was to turn that idea into a plan a client could approve.</p>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>Research</h2>
+      <p>I started with the people, not the schedule. My stakeholder register covers 12 stakeholders, from the client's VP of Product to the native-speaker partners, learners and app store reviewers, rating each one's interest, influence and the project's impact on them, with a plan for keeping them engaged. Two groups stood out: native-speaker partners, because the content depends on them, and Apple and Google, because their widget rules can block a launch.</p>
+    </section>
+
+    <section class="case-section with-aside">
+      <div data-reveal>
+        <h2>Design decisions</h2>
+        <p><strong>Test the riskiest assumptions first.</strong> Widget audio and one-tap recording might hit iOS or Android limits, and Sinhala's script can render badly on some Android phones. I scheduled a throwaway feasibility prototype in the first month, before design and content production depend on either.</p>
+        <p><strong>Run content and development in parallel.</strong> Recording sessions with native speakers run alongside the four development sprints, so content isn't waiting on code. The recordings are due by December, which unblocks loading them into the app.</p>
+        <p><strong>Make scope changes cheap to say no to.</strong> Any stakeholder can request a change, and the PM approves anything that fits current sprint capacity. Changes to budget, timeline or the launch languages go to a change board with the client and sponsor, and rejected ideas go on a Phase 2 list instead of disappearing.</p>
+      </div>
+      <aside class="callout" data-reveal="right" style="--d: 150ms">
+        <h3>Guiding principle</h3>
+        <p><strong>Put buffers where you can't control the outcome.</strong> The three-week app store buffer exists to absorb review delays, not to cover slipping work earlier in the schedule.</p>
+      </aside>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>What I delivered</h2>
+      <ul>
+        <li>A project charter: business case, five measurable goals, scope in and out, six phases, milestones and a $375,000 budget with a three-part invoicing schedule</li>
+        <li>A stakeholder register for 12 stakeholders</li>
+        <li>Constraints, assumptions, risks and dependencies, each risk with a mitigation</li>
+        <li>A scope management plan: scope statement, work breakdown structure and change control process</li>
+        <li>A schedule management plan: dependencies, Gantt chart, critical path, baseline and rules for escalating delays</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2 data-reveal>By the numbers</h2>
+      <div class="stats">
+        <div class="stat" data-reveal style="--d: 0ms"><span class="stat-num">12</span><span class="stat-label">stakeholders analyzed</span></div>
+        <div class="stat" data-reveal style="--d: 120ms"><span class="stat-num">7</span><span class="stat-label">work packages in the WBS</span></div>
+        <div class="stat" data-reveal style="--d: 240ms"><span class="stat-num">9</span><span class="stat-label">months from kickoff to launch</span></div>
+      </div>
+      <p class="stats-note" data-reveal>Echo's goals, like 55% of users still active after 30 days against an industry benchmark of about 40%, are targets I set for the plan, not results.</p>
+    </section>
+
+    <section class="case-section">
+      <h2 data-reveal>The plan</h2>
+      <figure class="figure" data-reveal>
+        <div class="frame is-compact">
+          <a class="image-link" href="images/echo/echo-wbs.jpg"><img src="images/echo/echo-wbs.jpg" alt="Work breakdown structure for the Echo widget app with seven work packages: project management, discovery, design, development (four sprints), content integration, testing, and launch and review, each broken into tasks" width="2000" height="1215" loading="lazy"></a>
+        </div>
+        <figcaption class="caption">The work breakdown structure: seven work packages, from project management to launch and review.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>What I'd do next</h2>
+      <p>Pressure-test the plan with the people who'd build it. I'd walk the developers through the sprint breakdown to check the estimates, confirm recording timelines with real native-speaker partners, and turn the risk list into a living risk register with owners and review dates.</p>
+    </section>
+
+    <nav class="next-project" aria-label="Next project" data-reveal>
+      <a href="case-motivated-avoidance.html" data-bubble data-tone="green">Next project: Motivated Avoidance Study <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container narrow">© 2026 Keady Van Zandt</div>
+</footer>
+</body>
+</html>

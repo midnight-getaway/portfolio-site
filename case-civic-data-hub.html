@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civic Data Hub | Keady Van Zandt</title>
+<meta name="description" content="Making New York's public data easy to explore. A project by Keady Van Zandt.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Link previews (LinkedIn, Slack, iMessage, etc.) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keady Van Zandt">
+<meta property="og:title" content="Civic Data Hub | Keady Van Zandt">
+<meta property="og:description" content="Making New York's public data easy to explore. A project by Keady Van Zandt.">
+<meta property="og:url" content="https://midnight-getaway.github.io/portfolio-site/case-civic-data-hub.html">
+<meta property="og:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keady Van Zandt: Products that start with people. And end a little sweeter.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Civic Data Hub | Keady Van Zandt">
+<meta name="twitter:description" content="Making New York's public data easy to explore. A project by Keady Van Zandt.">
+<meta name="twitter:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<script>
+  /* Runs before the page appears. Turns on animations, and if you arrived
+     through a bubble, covers the page so the bubble can pop. Keep this on every page. */
+  (function (d) {
+    d.classList.add("js");
+    try {
+      var c = sessionStorage.getItem("kv-bubble");
+      if (c && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("is-arriving");
+        d.style.setProperty("--arrive", "var(--gum-" + c + ")");
+      } else if (c) { sessionStorage.removeItem("kv-bubble"); }
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js" defer></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-photo"><img src="images/headshot-web.jpg" alt="" width="42" height="42"></span>
+      <span class="brand-name">Keady Van Zandt</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work" aria-current="true">Work</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn btn-sm" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<!-- data-tone sets this page's decorative gumball color (grape, blue, green, yellow, pink, white, red or orange). Keep it the same as this project's card. -->
+<main id="main" class="case" data-tone="grape">
+  <div class="container narrow">
+
+    <a class="back-link" href="index.html#work" data-reveal="left"><span class="arrow" aria-hidden="true">←</span> All work</a>
+
+    <h1 class="case-title"><span class="card-ball" aria-hidden="true"></span><span data-split>Civic Data Hub</span></h1>
+    <p class="case-sub" data-reveal style="--d: 250ms">Making New York's public data easy to explore</p>
+
+    <!-- Summary for skimmers: the problem, my part and the outcome -->
+    <dl class="summary" data-reveal style="--d: 300ms">
+      <div><dt>Problem</dt><dd>New York's public data is spread across federal and state portals, each with its own format and geography.</dd></div>
+      <div><dt>What I did</dt><dd>Led concept, design and data planning, built the Housing and Homelessness dashboard and set up the AWS database.</dd></div>
+      <div><dt>Outcome</dt><dd>Three working dashboards covering all 62 counties, shipped on deadline by cutting a fourth.</dd></div>
+    </dl>
+
+    <dl class="facts">
+      <div class="fact" data-reveal style="--d: 350ms"><dt>Role</dt><dd>Concept, design and data lead (team of 3)</dd></div>
+      <div class="fact" data-reveal style="--d: 450ms"><dt>Timeline</dt><dd>Jan to May 2026 · CINF 362</dd></div>
+      <div class="fact" data-reveal style="--d: 550ms"><dt>Tools</dt><dd>PHP · MySQL on AWS RDS · Chart.js · Census API · GitHub</dd></div>
+    </dl>
+
+    <figure class="figure case-hero" data-reveal="scale" style="--d: 500ms">
+      <div class="frame is-compact">
+        <a class="image-link" href="images/civic-data-hub/housing-dashboard.jpg"><img src="images/civic-data-hub/housing-dashboard.jpg" alt="Housing and Homelessness dashboard for Albany County: county and year range filters, Save View and Share this View buttons, a housing cost burden of 43.1 percent, a trend chart, and a ranking of 37 of 62 counties" width="1600" height="860"></a>
+      </div>
+      <figcaption class="caption">The Housing and Homelessness dashboard I designed and built, filtered to Albany County. Captured from the team's demo recording.</figcaption>
+    </figure>
+
+    <section class="case-section" data-reveal>
+      <h2>Problem</h2>
+      <p>Civic Data Hub puts New York State's public data on hardship, housing and health into interactive dashboards, so policymakers, researchers and community members can compare counties without digging through federal and state data portals.</p>
+      <p>The data already exists, from the Census Bureau, HUD, the CDC and NYS Open Data, but each source has its own format, geography and time range. Anyone trying to see how one county compares to its neighbors has to find, download and line up the numbers themselves.</p>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>Research</h2>
+      <p>I researched credible public sources and wrote the data source plan: which dataset feeds each dashboard, what it can and can't be filtered by, and which chart and filter options fit it. Mapping the data first showed a constraint we would have missed if we'd started with screens: HUD counts homelessness by Continuum of Care, a regional area, not by county.</p>
+    </section>
+
+    <section class="case-section with-aside">
+      <div data-reveal>
+        <h2>Design decisions</h2>
+        <p><strong>Plan the data before the screens.</strong> I co-designed the database schema and entity-relationship diagram, including how geographic filtering would work across every dashboard, before we built any charts. I set up the MySQL database on AWS and the GitHub repo so the team had one source of truth from day one.</p>
+        <p><strong>Show only what the data can honestly support.</strong> On the Housing and Homelessness dashboard, which I designed and built, housing cost burden filters by county, but homelessness uses a selector for New York's 24 Continuums of Care. Faking county-level homelessness numbers would have been easy to read and wrong.</p>
+        <p><strong>Build first, then cut.</strong> With four dashboards, accounts, saved views and responsive design on the table, scope was the hardest call. I built the task list in Microsoft Lists, and we agreed to start building and cut based on real progress rather than guessing early. To meet the deadline, we dropped one dashboard and kept the rest working well.</p>
+      </div>
+      <aside class="callout" data-reveal="right" style="--d: 150ms">
+        <h3>Guiding principle</h3>
+        <p><strong>Early architecture decisions shape everything after.</strong> Time spent on the data plan and the database design paid off in every dashboard we built on top of it.</p>
+      </aside>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>What I built</h2>
+      <ul>
+        <li>The concept, wireframes, style sheet and visual identity: colors, type and components</li>
+        <li>The Housing and Homelessness dashboard, with a live Census API connection</li>
+        <li>A share-view feature used across every dashboard</li>
+        <li>The homepage, carousel, site navigation and responsive layouts for tablet and phone</li>
+        <li>The AWS database, the GitHub repo and the project task list</li>
+        <li>The final video presentation</li>
+      </ul>
+      <p>I built Civic Data Hub with Owen Sim, who handled user accounts, sign-in and the charts, and Kylie Mugrace.</p>
+      <p><a href="https://github.com/midnight-getaway/CivicDataHub" target="_blank" rel="noopener">See the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </section>
+
+    <section class="case-section">
+      <h2 data-reveal>Outcome</h2>
+      <div class="stats">
+        <div class="stat" data-reveal style="--d: 0ms"><span class="stat-num">3</span><span class="stat-label">interactive dashboards shipped</span></div>
+        <div class="stat" data-reveal style="--d: 120ms"><span class="stat-num">62</span><span class="stat-label">New York counties covered</span></div>
+        <div class="stat" data-reveal style="--d: 240ms"><span class="stat-num">4</span><span class="stat-label">public data sources combined</span></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2 data-reveal>Final design</h2>
+      <div class="gallery">
+        <figure class="figure" data-reveal>
+          <div class="frame is-compact">
+            <a class="image-link" href="images/civic-data-hub/homepage.jpg"><img src="images/civic-data-hub/homepage.jpg" alt="Civic Data Hub homepage: buttons for the three dashboards, a chart carousel ranking New York regions by total homelessness, and stats for 62 counties, 4 data sources and 5 years of data" width="1600" height="900" loading="lazy"></a>
+          </div>
+          <figcaption class="caption">The homepage I built, with a carousel previewing each dashboard.</figcaption>
+        </figure>
+        <figure class="figure" data-reveal style="--d: 100ms">
+          <div class="frame is-compact">
+            <a class="image-link" href="images/civic-data-hub/homelessness-section.jpg"><img src="images/civic-data-hub/homelessness-section.jpg" alt="Homelessness section for Columbia and Greene Counties: sheltered versus unsheltered counts from 2019 to 2023, subgroup counts, and a trend line compared with New York State" width="1600" height="1003" loading="lazy"></a>
+          </div>
+          <figcaption class="caption">The homelessness section uses a region selector, because HUD reports by Continuum of Care, not by county.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>What I'd do next</h2>
+      <p>The final product is a solid proof of concept, not a finished platform. I'm continuing it in CINF 433, starting by rebuilding the Economic Hardship dashboard end to end (database, data loading, API and charts) as the pattern the other dashboards will follow. After that: the dashboard we cut, better responsiveness on small screens, and a UX polish pass. I'd also set roles and check-ins at the start, since most of the technical and design work ended up with two of the three of us.</p>
+    </section>
+
+    <nav class="next-project" aria-label="Next project" data-reveal>
+      <a href="case-echo.html" data-bubble data-tone="pink">Next project: Echo Project Plan <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container narrow">© 2026 Keady Van Zandt</div>
+</footer>
+</body>
+</html>

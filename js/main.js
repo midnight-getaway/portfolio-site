@@ -43,6 +43,15 @@
     var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // Share the header's real height with the CSS (scroll-padding-top), so
+    // keyboard focus never lands underneath it. It grows when the nav wraps.
+    var setHeaderHeight = function () {
+      document.documentElement.style.setProperty("--header-live", header.offsetHeight + "px");
+    };
+    setHeaderHeight();
+    if ("ResizeObserver" in window) { new ResizeObserver(setHeaderHeight).observe(header); }
+    else { window.addEventListener("resize", setHeaderHeight); }
   }
 
 
@@ -360,6 +369,23 @@
     applyFilter(currentFlavor);
   }
 
+  // Scroll so all the project cards fit on screen when possible.
+  // Never stops above the start of the work section, and never scrolls past
+  // the top of the cards (on short screens the cards start under the header).
+  function scrollToCards(smooth) {
+    var work = document.getElementById("work");
+    var headerH = header ? header.offsetHeight : 0;
+    var room = 32;   // space left below the last card
+    var trayRect = tray.getBoundingClientRect();
+    var trayTop = trayRect.top + window.scrollY;
+    var trayBottom = trayRect.bottom + window.scrollY;
+    var workTop = work.getBoundingClientRect().top + window.scrollY;
+    var fitAll = trayBottom + room - window.innerHeight;   // just far enough to show the last row
+    var target = Math.max(workTop - headerH, fitAll);
+    target = Math.min(target, trayTop - headerH - room);   // keep the first row in view
+    window.scrollTo({ top: Math.max(0, target), behavior: smooth ? "smooth" : "auto" });
+  }
+
   // Where an element sits on the page, ignoring hover lifts and slide-ins
   function pagePosition(el) {
     var x = 0, y = 0, node = el;
@@ -390,9 +416,7 @@
 
     // When someone turns the knob by hand, follow the gumballs down
     if (!revealOnLand) {
-      setTimeout(function () {
-        document.getElementById("work").scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 450);
+      setTimeout(function () { scrollToCards(true); }, 450);
     }
 
     function at(x, y, sx, sy) {
@@ -482,7 +506,7 @@
       turnKnob();
       showCards();
       if (reduceMotion.matches) {
-        document.getElementById("work").scrollIntoView();
+        scrollToCards(false);
         return;
       }
       busy = true;
