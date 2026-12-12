@@ -11,6 +11,7 @@
    7. "Filter by type" filter
    8. Count-up numbers on case studies
    9. Bubble transition: blow up a bubble, then pop it on the next page
+  10. Photo viewer: select a photo to see it larger, click anywhere to close
    ========================================================= */
 (function () {
   "use strict";
@@ -118,6 +119,7 @@
 
   /* ---------- 5. Fill the gumball machine ---------- */
   var globe = document.getElementById("globe-balls");
+  var globeBack = document.getElementById("globe-back");   // a second, darker layer behind, for depth
 
   function makeCircle(cx, cy, r) {
     var c = document.createElementNS(SVG_NS, "circle");
@@ -164,17 +166,85 @@
     return tone;
   }
 
+  // Where gumballs sit: packed from the bottom of the glass up, like real
+  // gumballs settling under gravity. Rows are 33 apart and alternate by half a
+  // ball (19), and each row holds as many as fit inside the curve of the glass.
+  // Returns rows top to bottom: [{ y, xs: [...] }].
+  var BALL_R = 19;                    // 38 across, so neighbors touch like real gumballs
+  var GLASS_ROOM = 140 - 2 - BALL_R;   // globe radius, minus half the outline, minus a ball
+  function globeRows() {
+    var rows = [];
+    for (var k = 0; k < 7; k++) {
+      // This offset puts 3 gumballs on the bottom row, resting on the curve of the
+      // glass, and fills the jar to just under the cap (36 gumballs)
+      var y = 150 + GLASS_ROOM - 7 - k * 33;
+      var shift = k % 2 ? 19 : 0;
+      var xs = [];
+      for (var m = -4; m <= 4; m++) {
+        var x = 150 + shift + m * 38;
+        if (Math.hypot(x - 150, y - 150) <= GLASS_ROOM) { xs.push(x); }
+      }
+      rows.unshift({ y: y, xs: xs });
+    }
+    return rows;
+  }
+
+  // The back layer: gumballs deeper in the jar, sitting in the gaps between
+  // the front ones (offset half a ball across and a third of a row down), a
+  // little smaller and darker so they read as further away. Only the front
+  // gumballs leave when the knob turns; the back layer follows them down.
+  function fillBack(animate, baseDelay) {
+    if (!globeBack) { return; }
+    globeBack.textContent = "";
+    var spots = [];
+    var rows = globeRows();
+    rows.forEach(function (r, row) {
+      var y = r.y + 11;
+      var shift = r.xs.length && (r.xs[0] - 150) % 38 === 0 ? 19 : 0;   // the other half step from the front row
+      for (var m = -4; m <= 4; m++) {
+        var x = 150 + shift + m * 38;
+        if (Math.hypot(x - 150, y - 150) > GLASS_ROOM - 20) { continue; }   // only in the gaps, never peeking out at the sides
+        spots.push({ x: x, y: y, row: row });
+      }
+    });
+    var bag = makeBag(spots.length);
+    spots.forEach(function (spot) {
+      var tone = drawFromBag(bag, []);
+      var g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("class", animate ? "gumball is-new" : "gumball");
+      if (animate) { g.style.animationDelay = (baseDelay || 0) + (rows.length - 1 - spot.row) * 90 + "ms"; }
+      if (tone === "white") { g.classList.add("is-white"); }
+      var ball = makeCircle(spot.x, spot.y, BALL_R);
+      ball.setAttribute("fill", "url(#gb-" + tone + ")");
+      var gloss = makeCircle(spot.x, spot.y, BALL_R);
+      gloss.setAttribute("fill", "url(#gb-gloss)");
+      g.appendChild(ball);
+      g.appendChild(gloss);
+      globeBack.appendChild(g);
+    });
+    syncBack();
+  }
+
+  // Hide back gumballs that would float above the top of the front pile
+  function syncBack() {
+    if (!globeBack) { return; }
+    var tops = $$(".gumball:not(.is-gone)", globe).map(function (g) { return +g.firstChild.getAttribute("cy"); });
+    var top = tops.length ? Math.min.apply(null, tops) : 999;
+    $$(".gumball", globeBack).forEach(function (g) {
+      g.classList.toggle("is-hidden", +g.firstChild.getAttribute("cy") < top);
+    });
+  }
+
   // animate: gumballs rain in from the top, bottom rows first
   function fillGlobe(animate, baseDelay) {
-    var rows = [4, 5, 6, 7, 6, 5, 4];   // gumballs per row, top to bottom
+    var rows = globeRows();             // top to bottom
     var placed = {};                    // "row,col" -> color, to avoid clumps
-    var bag = makeBag(rows.reduce(function (a, b) { return a + b; }, 0));
+    var bag = makeBag(rows.reduce(function (n, r) { return n + r.xs.length; }, 0));
     globe.textContent = "";
-    rows.forEach(function (count, row) {
-      var y = 48 + row * 33;
-      var x0 = 150 - ((count - 1) * 38) / 2;
-      for (var i = 0; i < count; i++) {
-        var x = x0 + i * 38;
+    rows.forEach(function (r, row) {
+      var y = r.y;
+      for (var i = 0; i < r.xs.length; i++) {
+        var x = r.xs[i];
         var g = document.createElementNS(SVG_NS, "g");
         g.setAttribute("class", animate ? "gumball is-new" : "gumball");
         if (animate) {
@@ -182,17 +252,20 @@
         }
 
         // Touching neighbors already placed: left, upper left, upper right
-        var col = Math.round((x - 36) / 19);
+        var col = Math.round(x / 19);
         var neighbors = [placed[row + "," + (col - 2)], placed[(row - 1) + "," + (col - 1)], placed[(row - 1) + "," + (col + 1)]];
         var tone = drawFromBag(bag, neighbors);
         placed[row + "," + col] = tone;
         if (tone === "white") { g.classList.add("is-white"); }
 
-        var ball = makeCircle(x, y, 17);
+        var ball = makeCircle(x, y, BALL_R);
         ball.setAttribute("fill", "url(#gb-" + tone + ")");
-        var gloss = makeCircle(x, y, 17);
+        var gloss = makeCircle(x, y, BALL_R);
         gloss.setAttribute("fill", "url(#gb-gloss)");
+        var shine = makeCircle(x, y, BALL_R);
+        shine.setAttribute("fill", "url(#gb-shine)");
         g.appendChild(ball);
+        g.appendChild(shine);
         g.appendChild(gloss);
         globe.appendChild(g);
       }
@@ -206,16 +279,14 @@
         });
       }, (baseDelay || 0) + 1600);
     }
+    fillBack(animate, baseDelay);
   }
 
   // Every spot in the jar, lowest row first (the order gumballs settle into)
   function globeSlots() {
-    var rows = [4, 5, 6, 7, 6, 5, 4];   // gumballs per row, top to bottom
     var slots = [];
-    rows.forEach(function (count, row) {
-      var y = 48 + row * 33;
-      var x0 = 150 - ((count - 1) * 38) / 2;
-      for (var i = 0; i < count; i++) { slots.push({ x: x0 + i * 38, y: y }); }
+    globeRows().forEach(function (r) {
+      r.xs.forEach(function (x) { slots.push({ x: x, y: r.y }); });
     });
     return slots.sort(function (a, b) { return b.y - a.y || Math.abs(a.x - 150) - Math.abs(b.x - 150); });
   }
@@ -256,6 +327,7 @@
         { transform: "none" }
       ], { duration: 260 + fall * 4, delay: Math.random() * 60 });
     });
+    syncBack();
   }
 
   // Take one gumball out of the globe for each color in the list, using the
@@ -277,8 +349,9 @@
     return $$(".gumball:not(.is-gone)", globe).length;
   }
 
-  // One gradient per color (solid base, slightly darker toward the bottom
-  // right, same hue) plus one shared soft white highlight for the upper left.
+  // Modeled on real gumballs: a flat, satin candy color that only darkens near
+  // the edge, one soft highlight in the upper left and a small glint at the
+  // upper right (two shared white layers on top of each color).
   function makeGumballGradients() {
     var defs = document.getElementById("gb-defs");
     if (!defs) { return; }
@@ -297,11 +370,13 @@
       defs.appendChild(grad);
     }
     TONES.forEach(function (key) {
-      gradient("gb-" + key, { cx: "42%", cy: "40%", r: "62%" },
-        [["0", "gb-stop-base"], [".52", "gb-stop-base"], ["1", "gb-stop-lo"]], key);
+      gradient("gb-" + key, { cx: "45%", cy: "40%", r: "62%" },
+        [["0", "gb-stop-base"], [".62", "gb-stop-base"], ["1", "gb-stop-lo"]], key);
     });
-    gradient("gb-gloss", { cx: "32%", cy: "28%", r: "34%" },
-      [["0", "gb-stop-gloss", ".9"], [".4", "gb-stop-gloss", ".35"], ["1", "gb-stop-gloss", "0"]]);
+    gradient("gb-gloss", { cx: "34%", cy: "27%", r: "20%" },
+      [["0", "gb-stop-gloss", ".8"], [".45", "gb-stop-gloss", ".55"], ["1", "gb-stop-gloss", "0"]]);
+    gradient("gb-shine", { cx: "63%", cy: "22%", r: "7%" },
+      [["0", "gb-stop-gloss", ".5"], ["1", "gb-stop-gloss", "0"]]);
   }
 
   if (globe) {
@@ -403,7 +478,7 @@
     var svgBox = $("svg", machine).getBoundingClientRect();
     var scale = svgBox.width / 300;                         // SVG viewBox is 300 wide
     var startX = svgBox.left + window.scrollX + 150 * scale;
-    var startY = svgBox.top + window.scrollY + 416 * scale;  // middle of the chute
+    var startY = svgBox.top + window.scrollY + 456 * scale;  // middle of the chute
     var size = 34 * scale;
     var landed = 0;
 
@@ -769,6 +844,108 @@
     setTimeout(function () { cover.classList.add("is-popping"); }, 100);
     setTimeout(function () { cover.remove(); }, 400);
   }
+
+  /* ---------- 10. Photo viewer ---------- */
+  // Every photo in a frame opens larger in an overlay. If the photo is bigger
+  // than the screen, selecting it zooms to full size (scroll to look around)
+  // and selecting it again zooms back out. Clicking the dark area, pressing
+  // Escape or the X goes back. Photos that aren't links yet get one, so
+  // keyboard users can open them too. Without JavaScript, the links just open
+  // the image file. Photos inside project cards are part of the card link.
+  (function () {
+    var frames = Array.prototype.filter.call(
+      document.querySelectorAll(".frame img"),
+      function (img) { return !img.closest(".card"); }
+    );
+    if (!frames.length || typeof HTMLDialogElement !== "function") { return; }
+
+    frames.forEach(function (img) {
+      if (img.closest("a")) { return; }
+      var link = document.createElement("a");
+      link.className = "image-link";
+      link.href = img.getAttribute("src");
+      img.parentNode.insertBefore(link, img);
+      link.appendChild(img);
+    });
+
+    var viewer = document.createElement("dialog");
+    viewer.className = "viewer";
+    viewer.tabIndex = -1;
+    viewer.setAttribute("aria-label", "Larger photo");
+    viewer.innerHTML =
+      '<button class="viewer-close" type="button" aria-label="Close">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<button class="viewer-zoom" type="button" aria-label="Zoom in" aria-pressed="false" aria-disabled="true" tabindex="-1">' +
+      '<img class="viewer-img" alt=""></button>';
+    document.body.appendChild(viewer);
+    var zoom = viewer.querySelector(".viewer-zoom");
+    var big = viewer.querySelector(".viewer-img");
+    var opener = null;
+
+    // A disabled button would swallow clicks, so "can't zoom" is aria-disabled
+    // and out of the tab order instead; a click on it then closes the overlay.
+    function setCanZoom(on) {
+      zoom.setAttribute("aria-disabled", on ? "false" : "true");
+      zoom.tabIndex = on ? 0 : -1;
+    }
+    // Zoom only helps when the photo is shown smaller than its real size
+    function checkZoom() {
+      if (viewer.classList.contains("is-zoomed")) { return; }
+      var canZoom = big.naturalWidth > big.clientWidth + 8 || big.naturalHeight > big.clientHeight + 8;
+      setCanZoom(canZoom);
+      viewer.classList.toggle("can-zoom", canZoom);
+    }
+    function setZoom(on, e) {
+      var r = big.getBoundingClientRect();
+      // Keep the spot that was clicked under the pointer (or the middle, from the keyboard)
+      var fx = e && e.detail > 0 ? (e.clientX - r.left) / r.width : .5;
+      var fy = e && e.detail > 0 ? (e.clientY - r.top) / r.height : .5;
+      viewer.classList.toggle("is-zoomed", on);
+      zoom.setAttribute("aria-pressed", on ? "true" : "false");
+      zoom.setAttribute("aria-label", on ? "Zoom out" : "Zoom in");
+      if (on) {
+        viewer.scrollLeft = fx * viewer.scrollWidth - viewer.clientWidth / 2;
+        viewer.scrollTop = fy * viewer.scrollHeight - viewer.clientHeight / 2;
+      } else {
+        viewer.scrollTop = viewer.scrollLeft = 0;
+        checkZoom();
+      }
+    }
+    big.addEventListener("load", checkZoom);
+    window.addEventListener("resize", function () { if (viewer.open) { checkZoom(); } });
+
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest(".image-link");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { return; }
+      var img = link.querySelector("img");
+      if (!img) { return; }
+      e.preventDefault();
+      opener = link;
+      viewer.classList.remove("is-zoomed", "can-zoom");
+      setCanZoom(false);
+      big.src = link.getAttribute("href");
+      big.alt = img.alt;
+      root.classList.add("has-viewer");
+      viewer.showModal();
+      if (big.complete) { checkZoom(); }
+      // Opened with a mouse or tap: focus the overlay itself, so the X doesn't
+      // show a focus ring. Opened with the keyboard: focus stays on the X.
+      if (e.detail > 0) { viewer.focus(); }
+    });
+
+    viewer.addEventListener("click", function (e) {
+      if (e.target.closest(".viewer-zoom") && zoom.getAttribute("aria-disabled") === "false") {
+        setZoom(!viewer.classList.contains("is-zoomed"), e);
+        return;
+      }
+      viewer.close();   // the dark area, the X, or a photo that can't zoom
+    });
+    viewer.addEventListener("close", function () {
+      root.classList.remove("has-viewer");
+      viewer.classList.remove("is-zoomed");
+      if (opener) { opener.focus(); opener = null; }
+    });
+  })();
 
   if (arriving) {
     var arriveColor = getStore("kv-bubble") || "pink";

@@ -40,13 +40,13 @@
 
   /* Gumballs: the only colorful element. Classic glossy candy. */
   --gum-grape:    #5A2A9C;
-  --gum-blue:     #3F9AD6;
+  --gum-blue:     #1E9AD9;
   --gum-green:    #3DAE3F;
-  --gum-yellow:   #F5C83A;
-  --gum-pink:     #EF6FA3;
-  --gum-white:    #F3EEE8;
-  --gum-red:      #D93A3A;   /* supporting: used sparingly */
-  --gum-orange:   #F28A2E;   /* supporting: used sparingly */
+  --gum-yellow:   #FFD21F;
+  --gum-pink:     #F17A97;
+  --gum-white:    #F4F1E8;
+  --gum-red:      #E1262B;   /* supporting: used sparingly */
+  --gum-orange:   #F7871F;   /* supporting: used sparingly */
   --gum-white-shade: #B9B0A6;   /* faint warm gray so white gumballs show on the white globe */
 
   /* ===== ROLES (built from the palette above) ===== */
@@ -67,7 +67,7 @@
 
   /* Gumball shading: solid base, soft white highlight upper left,
      slightly darker shade toward the bottom right (same hue, no color shift) */
-  --gb-lo-amount: 80%;          /* how much of the base color is in the shade */
+  --gb-lo-amount: 62%;          /* how much of the base color is in the edge shade (lower = deeper) */
   --gb-lo-with: var(--black);   /* the shade is the base color, slightly darkened */
 
   /* ===== FONTS (loaded in each page's <head> from Google Fonts) ===== */
@@ -80,7 +80,7 @@
   --fw-strong: 600;            /* h3, labels, nav, buttons, chips */
 
   /* ===== TYPE SCALE ===== */
-  --fs-display: clamp(3rem, 2rem + 4vw, 5.5rem);          /* "Hi, I'm Keady." */
+  --fs-display: clamp(2.75rem, .5rem + 5.2vw, 5.5rem);    /* "Hi, I'm Keady.": smaller on mid-size windows so it doesn't crowd */
   --fs-h1: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);       /* case study titles */
   --fs-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);       /* section titles */
   --fs-h3: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);      /* card titles, small headings */
@@ -113,7 +113,7 @@
   --max: 1200px;               /* page content width */
   --case-max: var(--max);      /* case studies share the same grid; text keeps to the reading column */
   --read: 65ch;                /* comfortable reading width */
-  --gutter: var(--space-3);
+  --gutter: clamp(var(--space-2), 4vw, var(--space-5));   /* side margin: 16px on phones up to 48px */
   --header-h: 80px;
 
   /* ===== MOTION ===== */
@@ -151,11 +151,12 @@
   --gb-lo: color-mix(in oklab, var(--gb-base) var(--gb-lo-amount), var(--gb-lo-with));
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 28%,
-      color-mix(in srgb, var(--white) 90%, transparent) 0,
-      color-mix(in srgb, var(--white) 35%, transparent) 13%,
-      transparent 34%),
-    radial-gradient(circle at 42% 40%, var(--gb-base) 52%, var(--gb-lo) 100%);
+    radial-gradient(ellipse 22% 16% at 34% 27%,
+      color-mix(in srgb, var(--white) 80%, transparent) 0,
+      color-mix(in srgb, var(--white) 55%, transparent) 45%,
+      transparent 100%),
+    radial-gradient(circle at 63% 22%, color-mix(in srgb, var(--white) 50%, transparent) 0, transparent 7%),
+    radial-gradient(circle at 45% 40%, var(--gb-base) 62%, var(--gb-lo) 100%);
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--gb-lo) 35%, transparent);
 }
 span.gumball { display: inline-block; width: var(--gb); height: var(--gb); vertical-align: middle; }
@@ -439,7 +440,10 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: var(--space-6) 0 var(--section-y);
+  /* Same space above and below, and less on short screens, so the start of
+     Selected work shows on first load and people know to scroll */
+  --hero-y: clamp(var(--space-4), 6vh, var(--space-6));
+  padding: var(--hero-y) 0;
 }
 
 .hero .container {
@@ -539,6 +543,9 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   margin-top: var(--space-3);
   color: var(--ink-soft);
 }
+/* The intro is two phrases that stay whole, so it breaks only between them.
+   Very narrow phones can wrap anywhere so nothing runs off the screen. */
+@media (min-width: 400px) { .nowrap { white-space: nowrap; } }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -548,7 +555,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 
 .machine {
   position: relative;
-  width: min(100%, 320px);
+  width: min(100%, 280px, 52vh);   /* never taller than about two-thirds of the screen */
   margin-inline: auto;
 }
 .machine svg { width: 100%; height: auto; overflow: visible; }
@@ -563,12 +570,12 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   stroke-dasharray: 160;
   animation: draw 1.2s var(--ease-out) 1.2s backwards;
 }
-.machine-neck { fill: var(--white); stroke: var(--machine-line); stroke-width: 4; }
-.machine-body { fill: var(--machine); stroke: var(--machine-line); stroke-width: 4; }
+.machine-part  { fill: var(--machine); stroke: var(--machine-line); stroke-width: 4; stroke-linejoin: round; }
+.machine-neck  { fill: var(--white); stroke: var(--machine-line); stroke-width: 4; }
+.cap-shine     { fill: none; stroke: var(--white); stroke-width: 5; stroke-linecap: round; opacity: .28; }
 .body-shine   { fill: var(--white); opacity: .22; }  /* glossy highlight on the body */
 .base-shine   { fill: var(--white); opacity: .14; }  /* glossy highlight on the base */
 .chute        { fill: var(--white); stroke: var(--machine-line); stroke-width: 3; }
-.machine-base { fill: var(--machine); stroke: var(--machine-line); stroke-width: 4; }
 
 /* Gumballs inside the globe (drawn by main.js) */
 .gumball {
@@ -577,6 +584,9 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   transition: transform .45s ease-in, opacity .45s ease-in;
 }
 .gumball.is-gone { transform: translateY(40px) scale(.6); opacity: 0; }   /* rolled out of the jar */
+/* Back layer: further away, so darker and a little less saturated */
+#globe-back { opacity: .45; }   /* further back, so fainter: fills the gaps without competing */
+#globe-back .gumball.is-hidden { opacity: 0; transition: opacity .3s ease-out; }
 .gumball.is-new  { animation: gumball-in .7s var(--ease-spring) backwards; }
 .machine.is-shaking .gumball:not(.is-gone) { animation: jostle .55s ease-in-out; }
 
@@ -593,7 +603,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 .knob {
   position: absolute;
   left: 50%;
-  top: 73.96%;            /* 355 / 480 in the SVG viewBox */
+  top: 75.96%;            /* 395 / 520 in the SVG viewBox */
   width: 18%;
   aspect-ratio: 1;
   padding: 0;
@@ -667,7 +677,8 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 
 /* ---------- 7. Selected work ---------- */
 .work {
-  padding: var(--section-y) 0;
+  /* Top matches the hero's space, so the line between them sits in the middle */
+  padding: clamp(var(--space-4), 6vh, var(--space-6)) 0 var(--section-y);
   border-top: 1px solid var(--line);
 }
 
@@ -827,6 +838,25 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   margin-top: var(--space-1);
   font-size: var(--fs-small);
   color: var(--ink-soft);
+}
+/* Featured card: the first project spans both columns, text on the left and
+   a screenshot on the right, so the other four sit in an even 2 x 2 grid */
+.grid > .card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-rows: repeat(4, auto);
+  align-content: center;
+  column-gap: var(--space-5);
+}
+.card.is-featured > :not(.card-thumb) { grid-column: 1; }
+.card.is-featured > .card-thumb { grid-column: 2; grid-row: 1 / 5; align-self: center; }
+.card-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+.grid > .card.is-featured > .card-link { margin-top: 0; }
+@media (max-width: 900px) {
+  .grid > .card.is-featured { display: flex; flex-direction: column; }
+  .card.is-featured > .card-thumb { order: -1; margin-bottom: var(--space-3); }
+  .grid > .card.is-featured > .card-link { margin-top: auto; }
 }
 /* Cards in the same row match heights, so their links line up at the bottom */
 .grid > .card { display: flex; flex-direction: column; }
@@ -1154,6 +1184,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 }
 .frame.is-compact { padding: var(--space-2); }
 .frame > img,
+.frame > .image-link > img,   /* photos that open larger are wrapped in a link */
 .frame > .placeholder-img {
   width: 100%;
   border: 1px solid var(--line);
@@ -1166,12 +1197,98 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   color: var(--ink-soft);
 }
 .caption.is-note { font-style: italic; }
-/* Several figures stacked in one section */
-.case-section > .figure + .figure { margin-top: var(--space-4); }
+/* A figure after text, or several figures stacked in one section */
+.case-section > p + .figure,
+.case-section > ul + .figure,
+.case-section > .figure + .figure,
+.case-section > .figure + .gallery { margin-top: var(--space-4); }
 /* An image that links to its full-size file: the frame shows the focus ring */
 .image-link { display: block; border-radius: var(--radius-sm, 6px); }
 .image-link img { transition: opacity var(--t-fast) ease-out; }
 .image-link:hover img { opacity: .92; }
+/* Photo viewer: a photo shown larger over the page (see main.js, section 10) */
+.image-link { cursor: pointer; }
+.has-viewer { overflow: hidden; }   /* the page behind doesn't scroll */
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-5) var(--gutter) var(--gutter);
+  border: 0;
+  background: transparent;
+  display: none;
+  place-items: center;
+  cursor: pointer;   /* any click closes it */
+}
+.viewer[open] { display: grid; }
+.viewer:focus { outline: none; }   /* the overlay itself takes focus when opened by mouse */
+.viewer::backdrop { background: color-mix(in srgb, var(--ink) 88%, transparent); }
+.viewer-zoom {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+.viewer.can-zoom .viewer-zoom { cursor: zoom-in; }
+.viewer-zoom:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; border-radius: var(--radius-inner); }
+.viewer-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - var(--space-5) - var(--gutter));
+  max-height: calc(100dvh - var(--space-5) - var(--gutter));
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-inner);
+  background: var(--white);
+}
+/* Zoomed: the photo at full size; scroll to look around */
+.viewer.is-zoomed { display: block; overflow: auto; overscroll-behavior: contain; }
+.viewer.is-zoomed .viewer-zoom { max-width: none; margin: 0 auto; cursor: zoom-out; }
+.viewer.is-zoomed .viewer-img { max-width: none; max-height: none; }
+/* Close: a small, quiet X in a soft circle. The button is 44px so it's easy
+   to tap, but the visible circle is smaller. */
+.viewer-close {
+  position: fixed;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+}
+.viewer-close::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--white) 14%, transparent);
+  transition: background var(--t-fast) ease-out;
+}
+.viewer-close:hover::before { background: color-mix(in srgb, var(--white) 26%, transparent); }
+.viewer-close svg {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.viewer-close:focus-visible { outline: 2px solid var(--white); outline-offset: -2px; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open], .viewer[open]::backdrop { animation: viewer-in .2s var(--ease-out); }
+}
+@keyframes viewer-in { from { opacity: 0; } }
+
 /* A sentence under the stat boxes */
 .stats-note { margin-top: var(--space-3); color: var(--ink-soft); }
 
@@ -1357,7 +1474,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 
 
 /* ---------- 13. Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   /* The "give it a turn!" hint moves under the machine so it never runs off the edge */
   .turn-hint { position: static; text-align: center; }
   .turn-hint svg { display: none; }
@@ -1380,7 +1497,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
     --gutter: var(--space-2);
     --header-h: 64px;
   }
-  .hero { padding-top: var(--space-5); }
+  .hero { --hero-y: var(--space-5); }
   .site-header .container { flex-wrap: wrap; padding: var(--space-1) 0; gap: var(--space-1) var(--space-2); }
   .site-nav { gap: var(--space-2); }
   .machine { width: min(100%, 260px); }

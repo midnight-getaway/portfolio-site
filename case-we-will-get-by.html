@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Will Get By | Keady Van Zandt</title>
+<meta name="description" content="Helping neighbors get involved in local advocacy, even anonymously. A project by Keady Van Zandt.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Link previews (LinkedIn, Slack, iMessage, etc.) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keady Van Zandt">
+<meta property="og:title" content="We Will Get By | Keady Van Zandt">
+<meta property="og:description" content="Helping neighbors get involved in local advocacy, even anonymously. A project by Keady Van Zandt.">
+<meta property="og:url" content="https://midnight-getaway.github.io/portfolio-site/case-we-will-get-by.html">
+<meta property="og:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keady Van Zandt: Products that start with people. And end a little sweeter.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="We Will Get By | Keady Van Zandt">
+<meta name="twitter:description" content="Helping neighbors get involved in local advocacy, even anonymously. A project by Keady Van Zandt.">
+<meta name="twitter:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<script>
+  /* Runs before the page appears. Turns on animations, and if you arrived
+     through a bubble, covers the page so the bubble can pop. Keep this on every page. */
+  (function (d) {
+    d.classList.add("js");
+    try {
+      var c = sessionStorage.getItem("kv-bubble");
+      if (c && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("is-arriving");
+        d.style.setProperty("--arrive", "var(--gum-" + c + ")");
+      } else if (c) { sessionStorage.removeItem("kv-bubble"); }
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js" defer></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-photo"><img src="images/headshot-web.jpg" alt="" width="42" height="42"></span>
+      <span class="brand-name">Keady Van Zandt</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work" aria-current="true">Work</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn btn-sm" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<!-- data-tone sets this page's decorative gumball color (grape, blue, green, yellow, pink, white, red or orange). Keep it the same as this project's card. -->
+<main id="main" class="case" data-tone="blue">
+  <div class="container narrow">
+
+    <a class="back-link" href="index.html#work" data-reveal="left"><span class="arrow" aria-hidden="true">←</span> All work</a>
+
+    <h1 class="case-title"><span class="card-ball" aria-hidden="true"></span><span data-split>We Will Get By</span></h1>
+    <p class="case-sub" data-reveal style="--d: 250ms">Helping neighbors get involved in local advocacy, even anonymously</p>
+
+    <!-- Summary for skimmers: the problem, my part and the outcome -->
+    <dl class="summary" data-reveal style="--d: 300ms">
+      <div><dt>Problem</dt><dd>People in the Capital Region want to get involved in local advocacy but don't know where to find events, updates or help.</dd></div>
+      <div><dt>What I did</dt><dd>Planned, wireframed, designed and built a five-page site for a community advocacy group.</dd></div>
+      <div><dt>Outcome</dt><dd>A live site with a working mailing list, a shared events calendar, a Discord community and two ways to share a story anonymously.</dd></div>
+    </dl>
+
+    <dl class="facts">
+      <div class="fact" data-reveal style="--d: 350ms"><dt>Role</dt><dd>Designer and developer (solo course project)</dd></div>
+      <div class="fact" data-reveal style="--d: 450ms"><dt>Timeline</dt><dd>Nov to Dec 2025 · CINF 201</dd></div>
+      <div class="fact" data-reveal style="--d: 550ms"><dt>Tools</dt><dd>HTML, CSS, JavaScript, Mailchimp, Google Calendar, Discord</dd></div>
+    </dl>
+
+    <figure class="figure case-hero" data-reveal="scale" style="--d: 500ms">
+      <div class="frame">
+        <img src="images/we-will-get-by/homepage.jpg" alt="We Will Get By homepage: navigation for Home, Events, Sign Up, News and Resources, and Stories above a photo of a community rally with the headline Empowering Local Voices" width="1440" height="900">
+      </div>
+      <figcaption class="caption">The homepage opens with the group's purpose and links to every way to get involved.</figcaption>
+    </figure>
+
+    <section class="case-section" data-reveal>
+      <h2>Problem</h2>
+      <p>We Will Get By is a site for a community advocacy group in the Capital Region of New York. I built it as my final project for CINF 201, Introduction to Web Technologies.</p>
+      <p>Many people don't know how to get involved in advocacy or where to find timely updates about issues like proposed benefit cuts. The site is for volunteers, new advocates and community members who want to stay informed or take action. Some of them are dealing with the issues firsthand, like losing benefits or rising rent, and may not want their name attached to their story.</p>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>Planning</h2>
+      <p>I started with a proposal that set out the audience, the content of each page and why it mattered, then wireframed the home, events, sign-up and news and resources pages before writing any code.</p>
+      <figure class="figure">
+        <div class="frame is-compact">
+          <a class="image-link" href="images/we-will-get-by/wireframes.jpg"><img src="images/we-will-get-by/wireframes.jpg" alt="Four wireframes: a home page with an image and an About Us box, an events page with an image and an event table, a sign-up page with an image and name and email fields, and a news and resources page with three cards" width="1600" height="1114" loading="lazy"></a>
+        </div>
+        <figcaption class="caption">My wireframes from the proposal. Select the image to see it larger.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section with-aside">
+      <div data-reveal>
+        <h2>Design decisions</h2>
+        <p><strong>Ways to take part without a real name.</strong> The proposal had four pages. While building it, I added a fifth, Stories, after thinking about who would be sharing. People can join the Discord with any username, or email their story and have the group share it for them. Both options sit in a "Want to share anonymously?" dropdown right beside the Share Your Story button.</p>
+        <p><strong>Tools organizers already use.</strong> My wireframe showed the events as a table. I replaced it with an embedded Google Calendar so organizers could add events without editing code. Sign-ups go to a real Mailchimp list, and the Stories page shows a live Discord widget.</p>
+        <p><strong>Help first, news second.</strong> The News and Resources page opens with six direct links to help, including SNAP, Medicaid, rental assistance and 211. The news stories come after them, because someone in a crisis needs the help before the background.</p>
+      </div>
+      <aside class="callout" data-reveal="right" style="--d: 150ms">
+        <h3>Guiding principle</h3>
+        <p><strong>Meet people where they are.</strong> Every page points to a next step, and sharing a story never takes a real name.</p>
+      </aside>
+    </section>
+
+    <section class="case-section">
+      <h2 data-reveal>Outcome</h2>
+      <div class="stats">
+        <div class="stat" data-reveal style="--d: 0ms"><span class="stat-num">5</span><span class="stat-label">pages, live on GitHub Pages</span></div>
+        <div class="stat" data-reveal style="--d: 120ms"><span class="stat-num">6</span><span class="stat-label">direct links to state and local help</span></div>
+        <div class="stat" data-reveal style="--d: 240ms"><span class="stat-num">2</span><span class="stat-label">ways to share a story without a real name</span></div>
+      </div>
+      <p class="stats-note" data-reveal><a href="https://midnight-getaway.github.io/WeWillGetBy/" target="_blank" rel="noopener">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </section>
+
+    <section class="case-section">
+      <h2 data-reveal>Final design</h2>
+      <figure class="figure" data-reveal>
+        <div class="frame is-compact">
+          <a class="image-link" href="images/we-will-get-by/anonymous-sharing.jpg"><img src="images/we-will-get-by/anonymous-sharing.jpg" alt="The homepage About section beside the Share Your Story card, with the Want to share anonymously dropdown open: join Discord with any username, or email us your story and we'll share it on your behalf" width="1240" height="480" loading="lazy"></a>
+        </div>
+        <figcaption class="caption">The anonymous options open right under the Share Your Story button.</figcaption>
+      </figure>
+      <div class="gallery">
+        <figure class="figure" data-reveal>
+          <div class="frame is-compact">
+            <a class="image-link" href="images/we-will-get-by/news-and-resources.jpg"><img src="images/we-will-get-by/news-and-resources.jpg" alt="News and Resources page: six link buttons for SNAP benefits, Medicaid, rental assistance, unemployment benefits, 211 and finding a food pantry, above news cards on food insecurity, the federal shutdown and healthcare access" width="1440" height="900" loading="lazy"></a>
+          </div>
+          <figcaption class="caption">News and Resources puts links to help above the news.</figcaption>
+        </figure>
+        <figure class="figure" data-reveal style="--d: 100ms">
+          <div class="frame is-compact">
+            <a class="image-link" href="images/we-will-get-by/sign-up.jpg"><img src="images/we-will-get-by/sign-up.jpg" alt="Sign Up page: a photo of advocates with megaphones and the line Be a part of the change, beside a form for email address, first name and last name" width="1440" height="900" loading="lazy"></a>
+          </div>
+          <figcaption class="caption">The sign-up form adds people to a Mailchimp mailing list.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>What I'd do next</h2>
+      <p>Test it with local advocates, especially whether people find the anonymous options without being told. I'd also fix accessibility gaps I'd catch now: the mobile menu button and social icons have no text labels, and the Share Your Story card only works with a mouse. And I'd move the news and resources into something organizers can update themselves, like the calendar.</p>
+    </section>
+
+    <nav class="next-project" aria-label="Next project" data-reveal>
+      <a href="case-skylight.html" data-bubble data-tone="yellow">Next project: Skylight <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container narrow">© 2026 Keady Van Zandt</div>
+</footer>
+</body>
+</html>
