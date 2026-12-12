@@ -881,12 +881,13 @@
   // Escape or the X goes back. Photos that aren't links yet get one, so
   // keyboard users can open them too. Without JavaScript, the links just open
   // the image file. Photos inside project cards are part of the card link.
+  // Links with class="video-link" play their clip in the same overlay.
   (function () {
     var frames = Array.prototype.filter.call(
       document.querySelectorAll(".frame img"),
       function (img) { return !img.closest(".card"); }
     );
-    if (!frames.length || typeof HTMLDialogElement !== "function") { return; }
+    if ((!frames.length && !$(".video-link")) || typeof HTMLDialogElement !== "function") { return; }
 
     frames.forEach(function (img) {
       if (img.closest("a")) { return; }
@@ -905,10 +906,12 @@
       '<button class="viewer-close" type="button" aria-label="Close">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<button class="viewer-zoom" type="button" aria-label="Zoom in" aria-pressed="false" aria-disabled="true" tabindex="-1">' +
-      '<img class="viewer-img" alt=""></button>';
+      '<img class="viewer-img" alt=""></button>' +
+      '<video class="viewer-video" controls muted loop playsinline preload="none" hidden></video>';
     document.body.appendChild(viewer);
     var zoom = viewer.querySelector(".viewer-zoom");
     var big = viewer.querySelector(".viewer-img");
+    var clip = viewer.querySelector(".viewer-video");
     var opener = null;
 
     // A disabled button would swallow clicks, so "can't zoom" is aria-disabled
@@ -944,25 +947,36 @@
     window.addEventListener("resize", function () { if (viewer.open) { checkZoom(); } });
 
     document.addEventListener("click", function (e) {
-      var link = e.target.closest(".image-link");
+      var link = e.target.closest(".image-link, .video-link");
       if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { return; }
+      var isVideo = link.classList.contains("video-link");
       var img = link.querySelector("img");
-      if (!img) { return; }
+      if (!isVideo && !img) { return; }
       e.preventDefault();
       opener = link;
       viewer.classList.remove("is-zoomed", "can-zoom");
       setCanZoom(false);
-      big.src = link.getAttribute("href");
-      big.alt = img.alt;
+      zoom.hidden = isVideo;
+      clip.hidden = !isVideo;
+      viewer.setAttribute("aria-label", isVideo ? "Video clip" : "Larger photo");
+      if (isVideo) {
+        clip.src = link.getAttribute("href");
+        clip.setAttribute("aria-label", link.getAttribute("data-label") || "Video clip");
+      } else {
+        big.src = link.getAttribute("href");
+        big.alt = img.alt;
+      }
       root.classList.add("has-viewer");
       viewer.showModal();
-      if (big.complete) { checkZoom(); }
+      if (isVideo && !reduceMotion.matches) { clip.play().catch(function () {}); }   // with reduced motion, it waits for Play
+      if (!isVideo && big.complete) { checkZoom(); }
       // Opened with a mouse or tap: focus the overlay itself, so the X doesn't
       // show a focus ring. Opened with the keyboard: focus stays on the X.
       if (e.detail > 0) { viewer.focus(); }
     });
 
     viewer.addEventListener("click", function (e) {
+      if (e.target.closest(".viewer-video")) { return; }   // the video's own controls
       if (e.target.closest(".viewer-zoom") && zoom.getAttribute("aria-disabled") === "false") {
         setZoom(!viewer.classList.contains("is-zoomed"), e);
         return;
@@ -972,6 +986,9 @@
     viewer.addEventListener("close", function () {
       root.classList.remove("has-viewer");
       viewer.classList.remove("is-zoomed");
+      clip.pause();
+      clip.removeAttribute("src");
+      clip.load();
       if (opener) { opener.focus(); opener = null; }
     });
   })();
