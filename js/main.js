@@ -189,6 +189,23 @@
     return rows;
   }
 
+  // Pour one gumball in: it drops from under the cap, speeds up as it falls,
+  // drifts sideways onto the pile, rolls into its spot and settles with a
+  // little bounce. Each one gets slightly different timing, so the jar fills
+  // unevenly, the way real gumballs do.
+  function pourIn(g, x, y, delay) {
+    var sx = 150 + (Math.random() * 24 - 12) - x;   // start: just under the cap, near the middle
+    var sy = -6 - y;
+    var side = sx > 0 ? -1 : 1;
+    g.animate([
+      { transform: "translate(" + sx + "px," + sy + "px)", easing: "cubic-bezier(.45, 0, .85, .55)" },            // falls, speeding up
+      { transform: "translate(" + sx * 0.35 + "px," + (-4) + "px)", offset: 0.62, easing: "cubic-bezier(.25, .6, .4, 1)" },   // lands on the pile beside its spot
+      { transform: "translate(" + side * -2 + "px, 2px)", offset: 0.84, easing: "ease-in-out" },                       // rolls in, squishes a touch
+      { transform: "translate(0, -1.5px)", offset: 0.93 },                                                       // tiny bounce
+      { transform: "none" }
+    ], { duration: 820 + Math.random() * 380, delay: delay, fill: "backwards" });
+  }
+
   // The back layer: gumballs deeper in the jar, sitting in the gaps between
   // the front ones (offset half a ball across and a third of a row down), a
   // little smaller and darker so they read as further away. Only the front
@@ -211,8 +228,12 @@
     spots.forEach(function (spot) {
       var tone = drawFromBag(bag, []);
       var g = document.createElementNS(SVG_NS, "g");
-      g.setAttribute("class", animate ? "gumball is-new" : "gumball");
-      if (animate) { g.style.animationDelay = (baseDelay || 0) + (rows.length - 1 - spot.row) * 90 + "ms"; }
+      g.setAttribute("class", "gumball");
+      if (animate) {
+        // Faint and behind the pile, so it simply fades in as the rows fill
+        g.animate([{ opacity: 0 }, { opacity: 1 }],
+          { duration: 500, delay: (baseDelay || 0) + (rows.length - 1 - spot.row) * 100 + 400, fill: "backwards" });
+      }
       if (tone === "white") { g.classList.add("is-white"); }
       var ball = makeCircle(spot.x, spot.y, BALL_R);
       ball.setAttribute("fill", "url(#gb-" + tone + ")");
@@ -235,7 +256,25 @@
     });
   }
 
-  // animate: gumballs rain in from the top, bottom rows first
+  // One gumball at the front of the jar: its color, plus the highlight layers
+  function makeFrontBall(x, y, tone) {
+    var g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("class", "gumball");
+    if (tone === "white") { g.classList.add("is-white"); }
+    var ball = makeCircle(x, y, BALL_R);
+    ball.setAttribute("fill", "url(#gb-" + tone + ")");
+    var shine = makeCircle(x, y, BALL_R);
+    shine.setAttribute("fill", "url(#gb-shine)");
+    var gloss = makeCircle(x, y, BALL_R);
+    gloss.setAttribute("fill", "url(#gb-gloss)");
+    g.appendChild(ball);
+    g.appendChild(shine);
+    g.appendChild(gloss);
+    globe.appendChild(g);
+    return g;
+  }
+
+  // animate: gumballs pour in from under the cap, bottom rows first
   function fillGlobe(animate, baseDelay) {
     var rows = globeRows();             // top to bottom
     var placed = {};                    // "row,col" -> color, to avoid clumps
@@ -245,40 +284,16 @@
       var y = r.y;
       for (var i = 0; i < r.xs.length; i++) {
         var x = r.xs[i];
-        var g = document.createElementNS(SVG_NS, "g");
-        g.setAttribute("class", animate ? "gumball is-new" : "gumball");
-        if (animate) {
-          g.style.animationDelay = (baseDelay || 0) + (rows.length - 1 - row) * 90 + i * 25 + "ms";
-        }
-
         // Touching neighbors already placed: left, upper left, upper right
         var col = Math.round(x / 19);
         var neighbors = [placed[row + "," + (col - 2)], placed[(row - 1) + "," + (col - 1)], placed[(row - 1) + "," + (col + 1)]];
         var tone = drawFromBag(bag, neighbors);
         placed[row + "," + col] = tone;
-        if (tone === "white") { g.classList.add("is-white"); }
-
-        var ball = makeCircle(x, y, BALL_R);
-        ball.setAttribute("fill", "url(#gb-" + tone + ")");
-        var gloss = makeCircle(x, y, BALL_R);
-        gloss.setAttribute("fill", "url(#gb-gloss)");
-        var shine = makeCircle(x, y, BALL_R);
-        shine.setAttribute("fill", "url(#gb-shine)");
-        g.appendChild(ball);
-        g.appendChild(shine);
-        g.appendChild(gloss);
-        globe.appendChild(g);
+        var g = makeFrontBall(x, y, tone);
+        // Bottom rows first, with a loose, uneven rhythm
+        if (animate) { pourIn(g, x, y, (baseDelay || 0) + (rows.length - 1 - row) * 100 + Math.random() * 140); }
       }
     });
-    if (animate) {
-      // Clear the entrance animation so it can't replay later
-      setTimeout(function () {
-        $$(".gumball.is-new", globe).forEach(function (g) {
-          g.classList.remove("is-new");
-          g.style.animationDelay = "";
-        });
-      }, (baseDelay || 0) + 1600);
-    }
     fillBack(animate, baseDelay);
   }
 
@@ -325,7 +340,7 @@
         { transform: "translate(0, 2px)", offset: 0.82, easing: "ease-out" },                           // lands, squishes a touch
         { transform: "translate(0, -2px)", offset: 0.92 },                                               // tiny bounce
         { transform: "none" }
-      ], { duration: 260 + fall * 4, delay: Math.random() * 60 });
+      ], { duration: 380 + fall * 5, delay: Math.random() * 140 });
     });
     syncBack();
   }
@@ -381,7 +396,7 @@
 
   if (globe) {
     makeGumballGradients();
-    fillGlobe(!reduceMotion.matches, 650);
+    fillGlobe(!reduceMotion.matches, 250);   // starts pouring while the machine drops in
   }
 
 
@@ -472,9 +487,10 @@
     return { x: x + el.offsetWidth / 2, y: y + el.offsetHeight / 2, width: el.offsetWidth };
   }
 
-  // revealOnLand: cards stay hidden until their gumball lands (the automatic
-  // first turn). Otherwise the cards are already showing and just bounce.
-  function dropGumballs(revealOnLand) {
+  // auto: the automatic first turn. The cards are already showing either way
+  // (nobody waits for a gumball to see the work); each card bounces as its
+  // gumball lands. Only a turn by hand scrolls the page to follow them.
+  function dropGumballs(auto) {
     var svgBox = $("svg", machine).getBoundingClientRect();
     var scale = svgBox.width / 300;                         // SVG viewBox is 300 wide
     var startX = svgBox.left + window.scrollX + 150 * scale;
@@ -490,7 +506,7 @@
     setTimeout(settleGlobe, 650);   // after the shake, the rest fall into the gaps
 
     // When someone turns the knob by hand, follow the gumballs down
-    if (!revealOnLand) {
+    if (!auto) {
       setTimeout(function () { scrollToCards(true); }, 450);
     }
 
@@ -515,28 +531,43 @@
       ball.setAttribute("data-tone", card.getAttribute("data-tone"));   // matches the card it lands on
       document.body.appendChild(ball);
 
-      var flight = ball.animate([
-        { transform: at(startX, startY - size * 0.6, 1), opacity: 0 },
-        { transform: at(startX, startY, 1), opacity: 1, offset: 0.1 },
-        { transform: at(startX + dx * 0.2, startY + Math.max(60, dy * 0.15), 1.1, 0.9), offset: 0.3 },
-        { transform: at(startX + dx * 0.6, startY + dy * 0.55, 1), offset: 0.66 },
-        { transform: at(tx, ty - 30, s * 0.95, s * 1.05), offset: 0.84 },
-        { transform: at(tx, ty, s * 1.15, s * 0.85), offset: 0.93 },   // squish on landing
-        { transform: at(tx, ty, s) }
-      ], {
-        duration: revealOnLand ? 1150 : 1600,
-        delay: revealOnLand ? 150 + i * 160 : 250 + i * 220,
-        easing: "cubic-bezier(.45, 0, .55, 1)",
+      // A lazy, natural path: the gumball rolls out of the chute, tips over the
+      // lip and drops to its card on a gravity curve (sideways at a steady pace,
+      // falling faster as it goes, never rising), then lands with two small
+      // bounces that die out. Each one gets a slightly different pace.
+      var dir = dx < 0 ? -1 : 1;
+      var lipX = startX + dir * size * 0.5;
+      var lipY = startY + size * 0.15;
+      var frames = [
+        { transform: at(startX, startY - size * 0.5, 1), opacity: 0, offset: 0 },
+        { transform: at(startX, startY, 1), opacity: 1, offset: 0.06 },                       // appears in the chute
+        { transform: at(lipX, lipY, 1), offset: 0.16, easing: "ease-in" }                      // rolls to the lip
+      ];
+      var steps = 14;
+      for (var k = 1; k <= steps; k++) {
+        var t = k / steps;
+        var x = lipX + (tx - lipX) * t;
+        var y = lipY + (ty - lipY) * t * t;   // falls from rest: slow at first, then faster
+        var sc = 1 + (s - 1) * t;
+        frames.push({ transform: at(x, y, sc), offset: 0.16 + 0.62 * t });
+      }
+      var b1 = Math.max(10, size * 0.45) * s;   // first bounce height
+      frames.push(
+        { transform: at(tx, ty, s * 1.12, s * 0.88), offset: 0.79, easing: "ease-out" },       // lands, squishes
+        { transform: at(tx, ty - b1, s * 0.97, s * 1.03), offset: 0.87, easing: "ease-in" },   // first bounce
+        { transform: at(tx, ty, s * 1.06, s * 0.94), offset: 0.93, easing: "ease-out" },
+        { transform: at(tx, ty - b1 * 0.3, s), offset: 0.965, easing: "ease-in" },             // a smaller one
+        { transform: at(tx, ty, s), offset: 1 }
+      );
+      var flight = ball.animate(frames, {
+        duration: (auto ? 1200 : 1500) + Math.random() * 200,
+        delay: (auto ? 300 + i * 160 : 250 + i * 220) + Math.random() * 100,
         fill: "both"
       });
 
       flight.onfinish = function () {
         ball.remove();
-        if (revealOnLand) {
-          card.classList.add("is-in");
-        } else {
-          hitCard(card);
-        }
+        hitCard(card);
         popBall(card);
         landed++;
         if (landed === targets.length) {
@@ -555,16 +586,14 @@
     knob.style.rotate = turns * 360 + "deg";
   }
 
-  // The first time the cards scroll into view, the knob turns by itself and
-  // each card appears as its gumball lands. Once per visit.
+  // The first time the cards scroll into view, the cards slide in and the
+  // knob turns by itself, dropping a gumball onto each one. Once per visit.
   function autoTurn() {
     if (cardsShown || busy) { return; }
-    cardsShown = true;
     busy = true;
     setStore("kv-dropped", "1");
     turnKnob();
-    if (chipsWrap) { chipsWrap.classList.add("is-ready"); }
-    applyFilter(currentFlavor);
+    showCards();          // the work shows right away; the gumballs are a bonus
     dropGumballs(true);
 
     // Safety net: never leave the work hidden if an animation stalls
