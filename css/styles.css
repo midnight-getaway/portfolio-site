@@ -853,15 +853,32 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 .card.is-featured > :not(.card-thumb) { grid-column: 1; }
 .card.is-featured > .card-thumb { grid-column: 2; grid-row: 1 / 5; align-self: center; }
 .card-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
-.grid > .card.is-featured > .card-link { margin-top: 0; }
+.grid > .card.is-featured > .card-actions { margin-top: 0; }
 @media (max-width: 900px) {
   .grid > .card.is-featured { display: flex; flex-direction: column; }
   .card.is-featured > .card-thumb { order: -1; margin-bottom: var(--space-3); }
-  .grid > .card.is-featured > .card-link { margin-top: auto; }
+  .grid > .card.is-featured > .card-actions { margin-top: auto; }
 }
 /* Cards in the same row match heights, so their links line up at the bottom */
 .grid > .card { display: flex; flex-direction: column; }
-.grid > .card > .card-link { align-self: flex-start; margin-top: auto; padding-top: var(--space-3); }
+.grid > .card > .card-actions { margin-top: auto; padding-top: var(--space-3); }
+/* "View project" plus an optional direct link (prototype, live site, full plan) */
+.card-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.card-actions .card-link { margin-top: 0; }
+.card-extra {
+  position: relative;
+  z-index: 1;   /* above the link that covers the whole card */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  gap: 4px;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-strong);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.card-extra:hover { color: var(--ink); }
 .card-link {
   display: inline-block;
   margin-top: var(--space-3);
@@ -1246,6 +1263,16 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   border-radius: var(--radius-inner);
   background: var(--white);
 }
+.viewer [hidden] { display: none !important; }
+.viewer-video {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - var(--space-5) - var(--gutter));
+  max-height: calc(100dvh - var(--space-5) - var(--gutter));
+  border-radius: var(--radius-inner);
+  background: #000;
+  cursor: auto;
+}
 /* Zoomed: the photo at full size; scroll to look around */
 .viewer.is-zoomed { display: block; overflow: auto; overscroll-behavior: contain; }
 .viewer.is-zoomed .viewer-zoom { max-width: none; margin: 0 auto; cursor: zoom-out; }
@@ -1290,6 +1317,9 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 }
 @keyframes viewer-in { from { opacity: 0; } }
 
+/* Buttons to the real thing (live site, prototype, full plan), under the project facts */
+.case-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.case-links .btn { gap: 6px; }   /* space before the ↗ */
 /* A sentence under the stat boxes */
 .stats-note { margin-top: var(--space-3); color: var(--ink-soft); }
 
