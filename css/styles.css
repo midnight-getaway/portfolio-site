@@ -80,7 +80,7 @@
   --fw-strong: 600;            /* h3, labels, nav, buttons, chips */
 
   /* ===== TYPE SCALE ===== */
-  --fs-display: clamp(3rem, 2rem + 4vw, 5.5rem);          /* "Hi, I'm Keady." */
+  --fs-display: clamp(2.75rem, .5rem + 5.2vw, 5.5rem);    /* "Hi, I'm Keady.": smaller on mid-size windows so it doesn't crowd */
   --fs-h1: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);       /* case study titles */
   --fs-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);       /* section titles */
   --fs-h3: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);      /* card titles, small headings */
@@ -113,7 +113,7 @@
   --max: 1200px;               /* page content width */
   --case-max: var(--max);      /* case studies share the same grid; text keeps to the reading column */
   --read: 65ch;                /* comfortable reading width */
-  --gutter: var(--space-3);
+  --gutter: clamp(var(--space-2), 4vw, var(--space-5));   /* side margin: 16px on phones up to 48px */
   --header-h: 80px;
 
   /* ===== MOTION ===== */
@@ -828,6 +828,25 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   font-size: var(--fs-small);
   color: var(--ink-soft);
 }
+/* Featured card: the first project spans both columns, text on the left and
+   a screenshot on the right, so the other four sit in an even 2 x 2 grid */
+.grid > .card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-rows: repeat(4, auto);
+  align-content: center;
+  column-gap: var(--space-5);
+}
+.card.is-featured > :not(.card-thumb) { grid-column: 1; }
+.card.is-featured > .card-thumb { grid-column: 2; grid-row: 1 / 5; align-self: center; }
+.card-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+.grid > .card.is-featured > .card-link { margin-top: 0; }
+@media (max-width: 900px) {
+  .grid > .card.is-featured { display: flex; flex-direction: column; }
+  .card.is-featured > .card-thumb { order: -1; margin-bottom: var(--space-3); }
+  .grid > .card.is-featured > .card-link { margin-top: auto; }
+}
 /* Cards in the same row match heights, so their links line up at the bottom */
 .grid > .card { display: flex; flex-direction: column; }
 .grid > .card > .card-link { align-self: flex-start; margin-top: auto; padding-top: var(--space-3); }
@@ -1154,6 +1173,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 }
 .frame.is-compact { padding: var(--space-2); }
 .frame > img,
+.frame > .image-link > img,   /* photos that open larger are wrapped in a link */
 .frame > .placeholder-img {
   width: 100%;
   border: 1px solid var(--line);
@@ -1166,12 +1186,98 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   color: var(--ink-soft);
 }
 .caption.is-note { font-style: italic; }
-/* Several figures stacked in one section */
-.case-section > .figure + .figure { margin-top: var(--space-4); }
+/* A figure after text, or several figures stacked in one section */
+.case-section > p + .figure,
+.case-section > ul + .figure,
+.case-section > .figure + .figure,
+.case-section > .figure + .gallery { margin-top: var(--space-4); }
 /* An image that links to its full-size file: the frame shows the focus ring */
 .image-link { display: block; border-radius: var(--radius-sm, 6px); }
 .image-link img { transition: opacity var(--t-fast) ease-out; }
 .image-link:hover img { opacity: .92; }
+/* Photo viewer: a photo shown larger over the page (see main.js, section 10) */
+.image-link { cursor: pointer; }
+.has-viewer { overflow: hidden; }   /* the page behind doesn't scroll */
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-5) var(--gutter) var(--gutter);
+  border: 0;
+  background: transparent;
+  display: none;
+  place-items: center;
+  cursor: pointer;   /* any click closes it */
+}
+.viewer[open] { display: grid; }
+.viewer:focus { outline: none; }   /* the overlay itself takes focus when opened by mouse */
+.viewer::backdrop { background: color-mix(in srgb, var(--ink) 88%, transparent); }
+.viewer-zoom {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+.viewer.can-zoom .viewer-zoom { cursor: zoom-in; }
+.viewer-zoom:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; border-radius: var(--radius-inner); }
+.viewer-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - var(--space-5) - var(--gutter));
+  max-height: calc(100dvh - var(--space-5) - var(--gutter));
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-inner);
+  background: var(--white);
+}
+/* Zoomed: the photo at full size; scroll to look around */
+.viewer.is-zoomed { display: block; overflow: auto; overscroll-behavior: contain; }
+.viewer.is-zoomed .viewer-zoom { max-width: none; margin: 0 auto; cursor: zoom-out; }
+.viewer.is-zoomed .viewer-img { max-width: none; max-height: none; }
+/* Close: a small, quiet X in a soft circle. The button is 44px so it's easy
+   to tap, but the visible circle is smaller. */
+.viewer-close {
+  position: fixed;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+}
+.viewer-close::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--white) 14%, transparent);
+  transition: background var(--t-fast) ease-out;
+}
+.viewer-close:hover::before { background: color-mix(in srgb, var(--white) 26%, transparent); }
+.viewer-close svg {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.viewer-close:focus-visible { outline: 2px solid var(--white); outline-offset: -2px; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open], .viewer[open]::backdrop { animation: viewer-in .2s var(--ease-out); }
+}
+@keyframes viewer-in { from { opacity: 0; } }
+
 /* A sentence under the stat boxes */
 .stats-note { margin-top: var(--space-3); color: var(--ink-soft); }
 
@@ -1357,7 +1463,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 
 
 /* ---------- 13. Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   /* The "give it a turn!" hint moves under the machine so it never runs off the edge */
   .turn-hint { position: static; text-align: center; }
   .turn-hint svg { display: none; }

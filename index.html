@@ -118,7 +118,7 @@
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="container">
       <h2 class="section-title" id="work-title" data-reveal>Selected work</h2>
-      <!-- Filters are hidden while there are only 4 projects. To turn them back on,
+      <!-- Filters are hidden while there are only 5 projects. To turn them back on,
            delete the word "hidden" on the next line. -->
       <div class="filters" hidden>
         <p class="flavor-label" id="flavor-label" data-reveal style="--d: 100ms">Filter by type</p>
@@ -134,7 +134,7 @@
         </div>
 
         <!-- Filled in by js/main.js; role="status" makes screen readers announce each change -->
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 4 projects</p>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 5 projects</p>
         <p class="start-with" id="start-with"></p>
       </div>
 
@@ -150,6 +150,23 @@
             .status-badge data-status="draft" = the "In progress" badge; delete the span when the case study is done
           -->
 
+
+          <article class="card is-featured" data-tone="yellow" data-flavors="design">
+            <div class="card-head">
+              <span class="card-ball" aria-hidden="true"></span>
+              <div>
+                <h3 class="card-title">Skylight</h3>
+                <p class="card-year">2026</p>
+                <ul class="card-tags" aria-label="Categories">
+                  <li>UX design</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-headline">A system that adapts to how teams actually work</p>
+            <p class="card-meta">Conceptual model · heuristic evaluation · prototype</p>
+            <div class="card-thumb frame is-compact"><img src="images/skylight/skylight-cover.jpg" alt="" width="1600" height="1000" loading="lazy"></div>
+            <a class="card-link" href="case-skylight.html" data-bubble>View project<span class="sr-only">: Skylight</span> <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
 
           <article class="card" data-tone="grape" data-flavors="design pm">
             <div class="card-head">
@@ -200,20 +217,20 @@
             <a class="card-link" href="case-motivated-avoidance.html" data-bubble>View project<span class="sr-only">: Motivated Avoidance Study</span> <span class="arrow" aria-hidden="true">→</span></a>
           </article>
 
-          <article class="card" data-tone="yellow" data-flavors="design">
+          <article class="card" data-tone="blue" data-flavors="design">
             <div class="card-head">
               <span class="card-ball" aria-hidden="true"></span>
               <div>
-                <h3 class="card-title">Skylight</h3>
-                <p class="card-year">2026</p>
+                <h3 class="card-title">We Will Get By</h3>
+                <p class="card-year">2025</p>
                 <ul class="card-tags" aria-label="Categories">
                   <li>UX design</li>
                 </ul>
               </div>
             </div>
-            <p class="card-headline">A system that adapts to how teams actually work</p>
-            <p class="card-meta">Conceptual model · heuristic evaluation · prototype</p>
-            <a class="card-link" href="case-skylight.html" data-bubble>View project<span class="sr-only">: Skylight</span> <span class="arrow" aria-hidden="true">→</span></a>
+            <p class="card-headline">Helping neighbors get involved in local advocacy, even anonymously</p>
+            <p class="card-meta">5 pages · wireframes · live site</p>
+            <a class="card-link" href="case-we-will-get-by.html" data-bubble>View project<span class="sr-only">: We Will Get By</span> <span class="arrow" aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -237,18 +254,18 @@
         </article>
 
         <article class="more-card" data-reveal style="--d: 100ms">
-          <div class="frame is-compact"><img src="images/playground/we-will-get-by.jpg" alt="We Will Get By homepage: a banner photo of a community rally with the headline Empowering Local Voices and navigation for Events, Sign Up, News and Resources, and Stories" width="1101" height="744" loading="lazy"></div>
-          <h3 class="more-title">We Will Get By</h3>
-          <p class="more-meta">2025 · HTML, CSS, JavaScript</p>
-          <p class="more-desc">A community advocacy site with anonymous ways to share a story, for people who won't use their real name.</p>
-          <p class="more-link"><a href="https://midnight-getaway.github.io/WeWillGetBy/" target="_blank" rel="noopener">Visit site<span class="sr-only">: We Will Get By (opens in a new tab)</span></a></p>
-        </article>
-
-        <article class="more-card" data-reveal style="--d: 200ms">
           <div class="frame is-compact"><img src="images/playground/stranded-frequency-ending.jpg" alt="Stranded Frequency ending screen: under the heading Signal Resolved and a teal waveform, Furcifer, a green pixel-art alien, appears beside the typed line: I lost everyone a while ago, and the universe feels so lonely." width="1600" height="900" loading="lazy"></div>
           <h3 class="more-title">Stranded Frequency</h3>
           <p class="more-meta">2026 · Unity · 48-hour game jam</p>
           <p class="more-desc">At Wolfjam, I helped manage the project and built the ending screen UI.</p>
+        </article>
+
+        <article class="more-card" data-reveal style="--d: 200ms">
+          <div class="frame is-compact"><img src="images/this-site/homepage.jpg" alt="This site's homepage, with the gumball machine beside the heading Hi, I'm Keady" width="1440" height="900" loading="lazy"></div>
+          <h3 class="more-title">How this site was made</h3>
+          <p class="more-meta">2026 · HTML, CSS, JavaScript, Claude Code</p>
+          <p class="more-desc">How I designed and built this portfolio, and why the gumball machine is the only color.</p>
+          <p class="more-link"><a href="how-this-site-was-made.html">Read the story<span class="sr-only">: How this site was made</span></a></p>
         </article>
 
       </div>

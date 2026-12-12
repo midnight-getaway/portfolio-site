@@ -11,6 +11,7 @@
    7. "Filter by type" filter
    8. Count-up numbers on case studies
    9. Bubble transition: blow up a bubble, then pop it on the next page
+  10. Photo viewer: select a photo to see it larger, click anywhere to close
    ========================================================= */
 (function () {
   "use strict";
@@ -769,6 +770,108 @@
     setTimeout(function () { cover.classList.add("is-popping"); }, 100);
     setTimeout(function () { cover.remove(); }, 400);
   }
+
+  /* ---------- 10. Photo viewer ---------- */
+  // Every photo in a frame opens larger in an overlay. If the photo is bigger
+  // than the screen, selecting it zooms to full size (scroll to look around)
+  // and selecting it again zooms back out. Clicking the dark area, pressing
+  // Escape or the X goes back. Photos that aren't links yet get one, so
+  // keyboard users can open them too. Without JavaScript, the links just open
+  // the image file. Photos inside project cards are part of the card link.
+  (function () {
+    var frames = Array.prototype.filter.call(
+      document.querySelectorAll(".frame img"),
+      function (img) { return !img.closest(".card"); }
+    );
+    if (!frames.length || typeof HTMLDialogElement !== "function") { return; }
+
+    frames.forEach(function (img) {
+      if (img.closest("a")) { return; }
+      var link = document.createElement("a");
+      link.className = "image-link";
+      link.href = img.getAttribute("src");
+      img.parentNode.insertBefore(link, img);
+      link.appendChild(img);
+    });
+
+    var viewer = document.createElement("dialog");
+    viewer.className = "viewer";
+    viewer.tabIndex = -1;
+    viewer.setAttribute("aria-label", "Larger photo");
+    viewer.innerHTML =
+      '<button class="viewer-close" type="button" aria-label="Close">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<button class="viewer-zoom" type="button" aria-label="Zoom in" aria-pressed="false" aria-disabled="true" tabindex="-1">' +
+      '<img class="viewer-img" alt=""></button>';
+    document.body.appendChild(viewer);
+    var zoom = viewer.querySelector(".viewer-zoom");
+    var big = viewer.querySelector(".viewer-img");
+    var opener = null;
+
+    // A disabled button would swallow clicks, so "can't zoom" is aria-disabled
+    // and out of the tab order instead; a click on it then closes the overlay.
+    function setCanZoom(on) {
+      zoom.setAttribute("aria-disabled", on ? "false" : "true");
+      zoom.tabIndex = on ? 0 : -1;
+    }
+    // Zoom only helps when the photo is shown smaller than its real size
+    function checkZoom() {
+      if (viewer.classList.contains("is-zoomed")) { return; }
+      var canZoom = big.naturalWidth > big.clientWidth + 8 || big.naturalHeight > big.clientHeight + 8;
+      setCanZoom(canZoom);
+      viewer.classList.toggle("can-zoom", canZoom);
+    }
+    function setZoom(on, e) {
+      var r = big.getBoundingClientRect();
+      // Keep the spot that was clicked under the pointer (or the middle, from the keyboard)
+      var fx = e && e.detail > 0 ? (e.clientX - r.left) / r.width : .5;
+      var fy = e && e.detail > 0 ? (e.clientY - r.top) / r.height : .5;
+      viewer.classList.toggle("is-zoomed", on);
+      zoom.setAttribute("aria-pressed", on ? "true" : "false");
+      zoom.setAttribute("aria-label", on ? "Zoom out" : "Zoom in");
+      if (on) {
+        viewer.scrollLeft = fx * viewer.scrollWidth - viewer.clientWidth / 2;
+        viewer.scrollTop = fy * viewer.scrollHeight - viewer.clientHeight / 2;
+      } else {
+        viewer.scrollTop = viewer.scrollLeft = 0;
+        checkZoom();
+      }
+    }
+    big.addEventListener("load", checkZoom);
+    window.addEventListener("resize", function () { if (viewer.open) { checkZoom(); } });
+
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest(".image-link");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { return; }
+      var img = link.querySelector("img");
+      if (!img) { return; }
+      e.preventDefault();
+      opener = link;
+      viewer.classList.remove("is-zoomed", "can-zoom");
+      setCanZoom(false);
+      big.src = link.getAttribute("href");
+      big.alt = img.alt;
+      root.classList.add("has-viewer");
+      viewer.showModal();
+      if (big.complete) { checkZoom(); }
+      // Opened with a mouse or tap: focus the overlay itself, so the X doesn't
+      // show a focus ring. Opened with the keyboard: focus stays on the X.
+      if (e.detail > 0) { viewer.focus(); }
+    });
+
+    viewer.addEventListener("click", function (e) {
+      if (e.target.closest(".viewer-zoom") && zoom.getAttribute("aria-disabled") === "false") {
+        setZoom(!viewer.classList.contains("is-zoomed"), e);
+        return;
+      }
+      viewer.close();   // the dark area, the X, or a photo that can't zoom
+    });
+    viewer.addEventListener("close", function () {
+      root.classList.remove("has-viewer");
+      viewer.classList.remove("is-zoomed");
+      if (opener) { opener.focus(); opener = null; }
+    });
+  })();
 
   if (arriving) {
     var arriveColor = getStore("kv-bubble") || "pink";

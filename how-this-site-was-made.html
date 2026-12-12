@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this site was made | Keady Van Zandt</title>
+<meta name="description" content="How I designed and built this portfolio, and why the gumball machine is the only color. By Keady Van Zandt.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Link previews (LinkedIn, Slack, iMessage, etc.) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keady Van Zandt">
+<meta property="og:title" content="How this site was made | Keady Van Zandt">
+<meta property="og:description" content="How I designed and built this portfolio, and why the gumball machine is the only color. By Keady Van Zandt.">
+<meta property="og:url" content="https://midnight-getaway.github.io/portfolio-site/how-this-site-was-made.html">
+<meta property="og:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keady Van Zandt: Products that start with people. And end a little sweeter.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How this site was made | Keady Van Zandt">
+<meta name="twitter:description" content="How I designed and built this portfolio, and why the gumball machine is the only color. By Keady Van Zandt.">
+<meta name="twitter:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
+<script>
+  /* Runs before the page appears. Turns on animations, and if you arrived
+     through a bubble, covers the page so the bubble can pop. Keep this on every page. */
+  (function (d) {
+    d.classList.add("js");
+    try {
+      var c = sessionStorage.getItem("kv-bubble");
+      if (c && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("is-arriving");
+        d.style.setProperty("--arrive", "var(--gum-" + c + ")");
+      } else if (c) { sessionStorage.removeItem("kv-bubble"); }
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js" defer></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-photo"><img src="images/headshot-web.jpg" alt="" width="42" height="42"></span>
+      <span class="brand-name">Keady Van Zandt</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work" aria-current="true">Work</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn btn-sm" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<!-- data-tone sets this page's decorative gumball color (grape, blue, green, yellow, pink, white, red or orange). -->
+<main id="main" class="case" data-tone="orange">
+  <div class="container narrow">
+
+    <a class="back-link" href="index.html#work" data-reveal="left"><span class="arrow" aria-hidden="true">←</span> All work</a>
+
+    <h1 class="case-title"><span class="card-ball" aria-hidden="true"></span><span data-split>How this site was made</span></h1>
+    <p class="case-sub" data-reveal style="--d: 250ms">Designing a portfolio people can skim in a minute</p>
+
+    <!-- Summary for skimmers: the problem, my part and the outcome -->
+    <dl class="summary" data-reveal style="--d: 300ms">
+      <div><dt>Problem</dt><dd>I needed one place to show my UX and project management work that a busy recruiter could understand quickly.</dd></div>
+      <div><dt>What I did</dt><dd>Designed the site, wrote the content and directed the build with Claude Code, an AI coding assistant, reviewing every change in the browser.</dd></div>
+      <div><dt>Outcome</dt><dd>A fast, hand-coded site with no frameworks, built to meet WCAG 2.2 AA and live on GitHub Pages.</dd></div>
+    </dl>
+
+    <dl class="facts">
+      <div class="fact" data-reveal style="--d: 350ms"><dt>Role</dt><dd>Designer, writer and product owner</dd></div>
+      <div class="fact" data-reveal style="--d: 450ms"><dt>Timeline</dt><dd>Nov to Dec 2026</dd></div>
+      <div class="fact" data-reveal style="--d: 550ms"><dt>Tools</dt><dd>HTML, CSS, JavaScript, Claude Code, GitHub Pages</dd></div>
+    </dl>
+
+    <figure class="figure case-hero" data-reveal="scale" style="--d: 500ms">
+      <div class="frame">
+        <img src="images/this-site/homepage.jpg" alt="The top of this site's homepage: Hi, I'm Keady, the tagline Products that start with people, and end a little sweeter, role tags, and an ink gumball machine full of colorful gumballs" width="1440" height="900">
+      </div>
+      <figcaption class="caption">The homepage. Turn the knob and a gumball rolls into each project card.</figcaption>
+    </figure>
+
+    <section class="case-section" data-reveal>
+      <h2>The idea</h2>
+      <p>My tagline is "Products that start with people. And end a little sweeter." A gumball machine fit that: something simple and a little joyful, where you turn a knob and get something good. On the homepage, turning the knob drops a gumball into each project card, and opening a project blows up a bubble in that project's color.</p>
+      <p>The playful part had to stay small. A portfolio is a tool for people deciding whether to talk to me, so everything else on the site is there to make my work quick to find and easy to read.</p>
+    </section>
+
+    <section class="case-section with-aside">
+      <div data-reveal>
+        <h2>Design decisions</h2>
+        <p><strong>The gumball machine is the only color.</strong> I started with a candy palette everywhere, then tried a jewel-tone color for each project category. Both made the pages loud, and the color competed with the work. The final design is neutral: an off-white page, white cards, dark text and one pink accent. The gumballs carry all the color.</p>
+        <p><strong>Built for skimming.</strong> Every project page opens with the same three lines: the problem, what I did and the outcome. Below them are my role, the timeline and the tools. A reader gets the whole story in seconds and can keep going if they want details.</p>
+        <p><strong>Cut what doesn't earn its place.</strong> I built a filter for project types, then hid it, because a filter on five projects is more work than just scrolling. I renamed "Playground" to "More projects", because a hiring manager shouldn't have to guess what a section holds.</p>
+      </div>
+      <aside class="callout" data-reveal="right" style="--d: 150ms">
+        <h3>Guiding principle</h3>
+        <p><strong>Delight is a bonus, never a cost.</strong> Every animation can be skipped, and none of them stand between a reader and the work.</p>
+      </aside>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>Accessibility</h2>
+      <p>I checked the site against WCAG 2.2 AA, the standard I'd hold any product to:</p>
+      <ul>
+        <li>All text meets contrast minimums, and every link, button and card shows a clear focus ring for keyboard users.</li>
+        <li>Buttons and links are at least 44 pixels tall, so they're easy to tap.</li>
+        <li>Animations respect the "reduce motion" setting, and the knob's nudge stops on its own within five seconds.</li>
+        <li>The sticky header never covers whatever has keyboard focus.</li>
+        <li>Every image has a written description, and photos open larger with the mouse or the keyboard.</li>
+      </ul>
+      <figure class="figure">
+        <div class="frame is-compact">
+          <img src="images/this-site/project-summary.jpg" alt="The top of the Skylight project page: a summary box with Problem, What I did and Outcome, then three boxes for Role, Timeline and Tools" width="820" height="620" loading="lazy">
+        </div>
+        <figcaption class="caption">Every project page opens with the same summary, so readers know where to look.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>Working with AI</h2>
+      <p>I built the site with Claude Code, an AI coding assistant, and treated it like a developer on my team. I set the direction, wrote and approved the copy, and made the design calls. Claude Code wrote much of the code. I set rules for it, like plain language throughout, and reviewed each change in the browser at phone, tablet and desktop sizes.</p>
+      <p>Reviewing mattered more than prompting. When the spacing looked off, when a close button looked clunky, or when a zoom cursor promised a zoom that didn't exist, I sent it back. Directing an AI tool turned out to feel a lot like project management: a clear brief, short feedback loops and a firm definition of done.</p>
+    </section>
+
+    <section class="case-section" data-reveal>
+      <h2>What I'd do next</h2>
+      <p>Test it with the people it's for. I'd run quick tests with recruiters and hiring managers: what do they remember after five seconds on the homepage, and can they find my role on a project page in under ten? I'd also add a dark mode.</p>
+    </section>
+
+    <nav class="next-project" aria-label="Next project" data-reveal>
+      <a href="case-skylight.html" data-bubble data-tone="yellow">Next project: Skylight <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container narrow">© 2026 Keady Van Zandt</div>
+</footer>
+</body>
+</html>
