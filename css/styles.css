@@ -40,13 +40,13 @@
 
   /* Gumballs: the only colorful element. Classic glossy candy. */
   --gum-grape:    #5A2A9C;
-  --gum-blue:     #3F9AD6;
+  --gum-blue:     #1E9AD9;
   --gum-green:    #3DAE3F;
-  --gum-yellow:   #F5C83A;
-  --gum-pink:     #EF6FA3;
-  --gum-white:    #F3EEE8;
-  --gum-red:      #D93A3A;   /* supporting: used sparingly */
-  --gum-orange:   #F28A2E;   /* supporting: used sparingly */
+  --gum-yellow:   #FFD21F;
+  --gum-pink:     #F17A97;
+  --gum-white:    #F4F1E8;
+  --gum-red:      #E1262B;   /* supporting: used sparingly */
+  --gum-orange:   #F7871F;   /* supporting: used sparingly */
   --gum-white-shade: #B9B0A6;   /* faint warm gray so white gumballs show on the white globe */
 
   /* ===== ROLES (built from the palette above) ===== */
@@ -67,7 +67,7 @@
 
   /* Gumball shading: solid base, soft white highlight upper left,
      slightly darker shade toward the bottom right (same hue, no color shift) */
-  --gb-lo-amount: 80%;          /* how much of the base color is in the shade */
+  --gb-lo-amount: 62%;          /* how much of the base color is in the edge shade (lower = deeper) */
   --gb-lo-with: var(--black);   /* the shade is the base color, slightly darkened */
 
   /* ===== FONTS (loaded in each page's <head> from Google Fonts) ===== */
@@ -151,11 +151,12 @@
   --gb-lo: color-mix(in oklab, var(--gb-base) var(--gb-lo-amount), var(--gb-lo-with));
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 28%,
-      color-mix(in srgb, var(--white) 90%, transparent) 0,
-      color-mix(in srgb, var(--white) 35%, transparent) 13%,
-      transparent 34%),
-    radial-gradient(circle at 42% 40%, var(--gb-base) 52%, var(--gb-lo) 100%);
+    radial-gradient(ellipse 22% 16% at 34% 27%,
+      color-mix(in srgb, var(--white) 80%, transparent) 0,
+      color-mix(in srgb, var(--white) 55%, transparent) 45%,
+      transparent 100%),
+    radial-gradient(circle at 63% 22%, color-mix(in srgb, var(--white) 50%, transparent) 0, transparent 7%),
+    radial-gradient(circle at 45% 40%, var(--gb-base) 62%, var(--gb-lo) 100%);
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--gb-lo) 35%, transparent);
 }
 span.gumball { display: inline-block; width: var(--gb); height: var(--gb); vertical-align: middle; }
@@ -439,7 +440,10 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: var(--space-6) 0 var(--section-y);
+  /* Same space above and below, and less on short screens, so the start of
+     Selected work shows on first load and people know to scroll */
+  --hero-y: clamp(var(--space-4), 6vh, var(--space-6));
+  padding: var(--hero-y) 0;
 }
 
 .hero .container {
@@ -539,6 +543,9 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   margin-top: var(--space-3);
   color: var(--ink-soft);
 }
+/* The intro is two phrases that stay whole, so it breaks only between them.
+   Very narrow phones can wrap anywhere so nothing runs off the screen. */
+@media (min-width: 400px) { .nowrap { white-space: nowrap; } }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -548,7 +555,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 
 .machine {
   position: relative;
-  width: min(100%, 320px);
+  width: min(100%, 280px, 52vh);   /* never taller than about two-thirds of the screen */
   margin-inline: auto;
 }
 .machine svg { width: 100%; height: auto; overflow: visible; }
@@ -563,12 +570,12 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   stroke-dasharray: 160;
   animation: draw 1.2s var(--ease-out) 1.2s backwards;
 }
-.machine-neck { fill: var(--white); stroke: var(--machine-line); stroke-width: 4; }
-.machine-body { fill: var(--machine); stroke: var(--machine-line); stroke-width: 4; }
+.machine-part  { fill: var(--machine); stroke: var(--machine-line); stroke-width: 4; stroke-linejoin: round; }
+.machine-neck  { fill: var(--white); stroke: var(--machine-line); stroke-width: 4; }
+.cap-shine     { fill: none; stroke: var(--white); stroke-width: 5; stroke-linecap: round; opacity: .28; }
 .body-shine   { fill: var(--white); opacity: .22; }  /* glossy highlight on the body */
 .base-shine   { fill: var(--white); opacity: .14; }  /* glossy highlight on the base */
 .chute        { fill: var(--white); stroke: var(--machine-line); stroke-width: 3; }
-.machine-base { fill: var(--machine); stroke: var(--machine-line); stroke-width: 4; }
 
 /* Gumballs inside the globe (drawn by main.js) */
 .gumball {
@@ -577,6 +584,9 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   transition: transform .45s ease-in, opacity .45s ease-in;
 }
 .gumball.is-gone { transform: translateY(40px) scale(.6); opacity: 0; }   /* rolled out of the jar */
+/* Back layer: further away, so darker and a little less saturated */
+#globe-back { opacity: .45; }   /* further back, so fainter: fills the gaps without competing */
+#globe-back .gumball.is-hidden { opacity: 0; transition: opacity .3s ease-out; }
 .gumball.is-new  { animation: gumball-in .7s var(--ease-spring) backwards; }
 .machine.is-shaking .gumball:not(.is-gone) { animation: jostle .55s ease-in-out; }
 
@@ -593,7 +603,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 .knob {
   position: absolute;
   left: 50%;
-  top: 73.96%;            /* 355 / 480 in the SVG viewBox */
+  top: 75.96%;            /* 395 / 520 in the SVG viewBox */
   width: 18%;
   aspect-ratio: 1;
   padding: 0;
@@ -667,7 +677,8 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
 
 /* ---------- 7. Selected work ---------- */
 .work {
-  padding: var(--section-y) 0;
+  /* Top matches the hero's space, so the line between them sits in the middle */
+  padding: clamp(var(--space-4), 6vh, var(--space-6)) 0 var(--section-y);
   border-top: 1px solid var(--line);
 }
 
@@ -1486,7 +1497,7 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
     --gutter: var(--space-2);
     --header-h: 64px;
   }
-  .hero { padding-top: var(--space-5); }
+  .hero { --hero-y: var(--space-5); }
   .site-header .container { flex-wrap: wrap; padding: var(--space-1) 0; gap: var(--space-1) var(--space-2); }
   .site-nav { gap: var(--space-2); }
   .machine { width: min(100%, 260px); }

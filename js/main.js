@@ -119,6 +119,7 @@
 
   /* ---------- 5. Fill the gumball machine ---------- */
   var globe = document.getElementById("globe-balls");
+  var globeBack = document.getElementById("globe-back");   // a second, darker layer behind, for depth
 
   function makeCircle(cx, cy, r) {
     var c = document.createElementNS(SVG_NS, "circle");
@@ -165,17 +166,85 @@
     return tone;
   }
 
+  // Where gumballs sit: packed from the bottom of the glass up, like real
+  // gumballs settling under gravity. Rows are 33 apart and alternate by half a
+  // ball (19), and each row holds as many as fit inside the curve of the glass.
+  // Returns rows top to bottom: [{ y, xs: [...] }].
+  var BALL_R = 19;                    // 38 across, so neighbors touch like real gumballs
+  var GLASS_ROOM = 140 - 2 - BALL_R;   // globe radius, minus half the outline, minus a ball
+  function globeRows() {
+    var rows = [];
+    for (var k = 0; k < 7; k++) {
+      // This offset puts 3 gumballs on the bottom row, resting on the curve of the
+      // glass, and fills the jar to just under the cap (36 gumballs)
+      var y = 150 + GLASS_ROOM - 7 - k * 33;
+      var shift = k % 2 ? 19 : 0;
+      var xs = [];
+      for (var m = -4; m <= 4; m++) {
+        var x = 150 + shift + m * 38;
+        if (Math.hypot(x - 150, y - 150) <= GLASS_ROOM) { xs.push(x); }
+      }
+      rows.unshift({ y: y, xs: xs });
+    }
+    return rows;
+  }
+
+  // The back layer: gumballs deeper in the jar, sitting in the gaps between
+  // the front ones (offset half a ball across and a third of a row down), a
+  // little smaller and darker so they read as further away. Only the front
+  // gumballs leave when the knob turns; the back layer follows them down.
+  function fillBack(animate, baseDelay) {
+    if (!globeBack) { return; }
+    globeBack.textContent = "";
+    var spots = [];
+    var rows = globeRows();
+    rows.forEach(function (r, row) {
+      var y = r.y + 11;
+      var shift = r.xs.length && (r.xs[0] - 150) % 38 === 0 ? 19 : 0;   // the other half step from the front row
+      for (var m = -4; m <= 4; m++) {
+        var x = 150 + shift + m * 38;
+        if (Math.hypot(x - 150, y - 150) > GLASS_ROOM - 20) { continue; }   // only in the gaps, never peeking out at the sides
+        spots.push({ x: x, y: y, row: row });
+      }
+    });
+    var bag = makeBag(spots.length);
+    spots.forEach(function (spot) {
+      var tone = drawFromBag(bag, []);
+      var g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("class", animate ? "gumball is-new" : "gumball");
+      if (animate) { g.style.animationDelay = (baseDelay || 0) + (rows.length - 1 - spot.row) * 90 + "ms"; }
+      if (tone === "white") { g.classList.add("is-white"); }
+      var ball = makeCircle(spot.x, spot.y, BALL_R);
+      ball.setAttribute("fill", "url(#gb-" + tone + ")");
+      var gloss = makeCircle(spot.x, spot.y, BALL_R);
+      gloss.setAttribute("fill", "url(#gb-gloss)");
+      g.appendChild(ball);
+      g.appendChild(gloss);
+      globeBack.appendChild(g);
+    });
+    syncBack();
+  }
+
+  // Hide back gumballs that would float above the top of the front pile
+  function syncBack() {
+    if (!globeBack) { return; }
+    var tops = $$(".gumball:not(.is-gone)", globe).map(function (g) { return +g.firstChild.getAttribute("cy"); });
+    var top = tops.length ? Math.min.apply(null, tops) : 999;
+    $$(".gumball", globeBack).forEach(function (g) {
+      g.classList.toggle("is-hidden", +g.firstChild.getAttribute("cy") < top);
+    });
+  }
+
   // animate: gumballs rain in from the top, bottom rows first
   function fillGlobe(animate, baseDelay) {
-    var rows = [4, 5, 6, 7, 6, 5, 4];   // gumballs per row, top to bottom
+    var rows = globeRows();             // top to bottom
     var placed = {};                    // "row,col" -> color, to avoid clumps
-    var bag = makeBag(rows.reduce(function (a, b) { return a + b; }, 0));
+    var bag = makeBag(rows.reduce(function (n, r) { return n + r.xs.length; }, 0));
     globe.textContent = "";
-    rows.forEach(function (count, row) {
-      var y = 48 + row * 33;
-      var x0 = 150 - ((count - 1) * 38) / 2;
-      for (var i = 0; i < count; i++) {
-        var x = x0 + i * 38;
+    rows.forEach(function (r, row) {
+      var y = r.y;
+      for (var i = 0; i < r.xs.length; i++) {
+        var x = r.xs[i];
         var g = document.createElementNS(SVG_NS, "g");
         g.setAttribute("class", animate ? "gumball is-new" : "gumball");
         if (animate) {
@@ -183,17 +252,20 @@
         }
 
         // Touching neighbors already placed: left, upper left, upper right
-        var col = Math.round((x - 36) / 19);
+        var col = Math.round(x / 19);
         var neighbors = [placed[row + "," + (col - 2)], placed[(row - 1) + "," + (col - 1)], placed[(row - 1) + "," + (col + 1)]];
         var tone = drawFromBag(bag, neighbors);
         placed[row + "," + col] = tone;
         if (tone === "white") { g.classList.add("is-white"); }
 
-        var ball = makeCircle(x, y, 17);
+        var ball = makeCircle(x, y, BALL_R);
         ball.setAttribute("fill", "url(#gb-" + tone + ")");
-        var gloss = makeCircle(x, y, 17);
+        var gloss = makeCircle(x, y, BALL_R);
         gloss.setAttribute("fill", "url(#gb-gloss)");
+        var shine = makeCircle(x, y, BALL_R);
+        shine.setAttribute("fill", "url(#gb-shine)");
         g.appendChild(ball);
+        g.appendChild(shine);
         g.appendChild(gloss);
         globe.appendChild(g);
       }
@@ -207,16 +279,14 @@
         });
       }, (baseDelay || 0) + 1600);
     }
+    fillBack(animate, baseDelay);
   }
 
   // Every spot in the jar, lowest row first (the order gumballs settle into)
   function globeSlots() {
-    var rows = [4, 5, 6, 7, 6, 5, 4];   // gumballs per row, top to bottom
     var slots = [];
-    rows.forEach(function (count, row) {
-      var y = 48 + row * 33;
-      var x0 = 150 - ((count - 1) * 38) / 2;
-      for (var i = 0; i < count; i++) { slots.push({ x: x0 + i * 38, y: y }); }
+    globeRows().forEach(function (r) {
+      r.xs.forEach(function (x) { slots.push({ x: x, y: r.y }); });
     });
     return slots.sort(function (a, b) { return b.y - a.y || Math.abs(a.x - 150) - Math.abs(b.x - 150); });
   }
@@ -257,6 +327,7 @@
         { transform: "none" }
       ], { duration: 260 + fall * 4, delay: Math.random() * 60 });
     });
+    syncBack();
   }
 
   // Take one gumball out of the globe for each color in the list, using the
@@ -278,8 +349,9 @@
     return $$(".gumball:not(.is-gone)", globe).length;
   }
 
-  // One gradient per color (solid base, slightly darker toward the bottom
-  // right, same hue) plus one shared soft white highlight for the upper left.
+  // Modeled on real gumballs: a flat, satin candy color that only darkens near
+  // the edge, one soft highlight in the upper left and a small glint at the
+  // upper right (two shared white layers on top of each color).
   function makeGumballGradients() {
     var defs = document.getElementById("gb-defs");
     if (!defs) { return; }
@@ -298,11 +370,13 @@
       defs.appendChild(grad);
     }
     TONES.forEach(function (key) {
-      gradient("gb-" + key, { cx: "42%", cy: "40%", r: "62%" },
-        [["0", "gb-stop-base"], [".52", "gb-stop-base"], ["1", "gb-stop-lo"]], key);
+      gradient("gb-" + key, { cx: "45%", cy: "40%", r: "62%" },
+        [["0", "gb-stop-base"], [".62", "gb-stop-base"], ["1", "gb-stop-lo"]], key);
     });
-    gradient("gb-gloss", { cx: "32%", cy: "28%", r: "34%" },
-      [["0", "gb-stop-gloss", ".9"], [".4", "gb-stop-gloss", ".35"], ["1", "gb-stop-gloss", "0"]]);
+    gradient("gb-gloss", { cx: "34%", cy: "27%", r: "20%" },
+      [["0", "gb-stop-gloss", ".8"], [".45", "gb-stop-gloss", ".55"], ["1", "gb-stop-gloss", "0"]]);
+    gradient("gb-shine", { cx: "63%", cy: "22%", r: "7%" },
+      [["0", "gb-stop-gloss", ".5"], ["1", "gb-stop-gloss", "0"]]);
   }
 
   if (globe) {
@@ -404,7 +478,7 @@
     var svgBox = $("svg", machine).getBoundingClientRect();
     var scale = svgBox.width / 300;                         // SVG viewBox is 300 wide
     var startX = svgBox.left + window.scrollX + 150 * scale;
-    var startY = svgBox.top + window.scrollY + 416 * scale;  // middle of the chute
+    var startY = svgBox.top + window.scrollY + 456 * scale;  // middle of the chute
     var size = 34 * scale;
     var landed = 0;
 

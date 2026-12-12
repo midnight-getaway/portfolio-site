@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keady Van Zandt | UX &amp; Project Management</title>
-<meta name="description" content="Portfolio of Keady Van Zandt, UX and project management. Remote or Capital Region, NY.">
+<meta name="description" content="Portfolio of Keady Van Zandt, UX and project management. Upstate NY or remote.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keady Van Zandt">
 <meta property="og:title" content="Keady Van Zandt | UX &amp; Project Management">
-<meta property="og:description" content="Portfolio of Keady Van Zandt, UX and project management. Remote or Capital Region, NY.">
+<meta property="og:description" content="Portfolio of Keady Van Zandt, UX and project management. Upstate NY or remote.">
 <meta property="og:url" content="https://midnight-getaway.github.io/portfolio-site/">
 <meta property="og:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Keady Van Zandt: Products that start with people. And end a little sweeter.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Keady Van Zandt | UX &amp; Project Management">
-<meta name="twitter:description" content="Portfolio of Keady Van Zandt, UX and project management. Remote or Capital Region, NY.">
+<meta name="twitter:description" content="Portfolio of Keady Van Zandt, UX and project management. Upstate NY or remote.">
 <meta name="twitter:image" content="https://midnight-getaway.github.io/portfolio-site/assets/og-image.png">
 <script>
   /* Runs before the page appears. Turns on animations, and if you arrived
@@ -77,8 +77,8 @@
           <li>UX research</li>
           <li>Project management</li>
         </ul>
-        <p class="intro" data-reveal style="--d: 820ms">I help teams understand their users, ship the right thing, and make sure people actually adopt it.</p>
-        <p class="availability" data-reveal style="--d: 880ms"><span class="availability-dot" aria-hidden="true"></span>Open to UX and project management roles · Remote or Clifton Park, NY</p>
+        <p class="intro" data-reveal style="--d: 820ms"><span class="nowrap">I learn what people need, design around it,</span> <span class="nowrap">and keep the work on track.</span></p>
+        <p class="availability" data-reveal style="--d: 880ms"><span class="availability-dot" aria-hidden="true"></span>Open to UX and project management roles · Upstate NY or remote</p>
         <div class="hero-actions" data-reveal style="--d: 950ms">
           <a class="btn" id="see-work" href="#work">See my work</a>
           <a class="btn btn-outline" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -87,18 +87,28 @@
 
       <!-- Gumball machine. The gumballs inside the globe are added by js/main.js -->
       <div class="machine" data-reveal="drop" style="--d: 250ms">
-        <svg viewBox="0 0 300 480" role="img" aria-label="A black gumball machine full of colorful gumballs">
-          <!-- Gumball gradients, one per category, are added here by js/main.js -->
+        <svg viewBox="0 0 300 520" role="img" aria-label="A black gumball machine full of colorful gumballs">
+          <!-- Gumball gradients, one per color, are added here by js/main.js -->
           <defs id="gb-defs"></defs>
-          <circle class="globe-glass" cx="150" cy="150" r="140"/>
-          <g id="globe-balls"></g>
-          <path class="globe-shine" d="M25 105 A134 134 0 0 1 104 24"/>
-          <rect class="machine-neck" x="122" y="284" width="56" height="20" rx="4"/>
-          <rect class="machine-body" x="70" y="300" width="160" height="150" rx="18"/>
-          <rect class="body-shine" x="84" y="312" width="10" height="70" rx="5"/>
-          <rect class="chute" x="112" y="398" width="76" height="36" rx="6"/>
-          <rect class="machine-base" x="45" y="448" width="210" height="26" rx="8"/>
-          <rect class="base-shine" x="58" y="453" width="60" height="5" rx="2.5"/>
+          <!-- Glass globe and gumballs, moved down to make room for the cap -->
+          <g transform="translate(0 40)">
+            <circle class="globe-glass" cx="150" cy="150" r="140"/>
+            <g id="globe-back"></g>
+            <g id="globe-balls"></g>
+            <path class="globe-shine" d="M25 105 A134 134 0 0 1 104 24"/>
+          </g>
+          <!-- Cap on top of the globe -->
+          <rect class="machine-part" x="138" y="6" width="24" height="14" rx="5"/>
+          <path class="machine-part" d="M84 60 C84 26 112 18 150 18 C188 18 216 26 216 60 Z"/>
+          <rect class="machine-part" x="74" y="54" width="152" height="14" rx="7"/>
+          <path class="cap-shine" d="M104 46 C108 34 122 28 138 27"/>
+          <!-- Neck, body, chute and base (the knob is an HTML button laid over the body) -->
+          <rect class="machine-neck" x="122" y="324" width="56" height="20" rx="4"/>
+          <rect class="machine-part" x="70" y="340" width="160" height="150" rx="18"/>
+          <rect class="body-shine" x="84" y="352" width="10" height="70" rx="5"/>
+          <rect class="chute" x="112" y="438" width="76" height="36" rx="6"/>
+          <rect class="machine-part" x="45" y="488" width="210" height="26" rx="8"/>
+          <rect class="base-shine" x="58" y="493" width="60" height="5" rx="2.5"/>
         </svg>
 
         <!-- The knob is a real button: works with Tab + Enter -->
@@ -263,7 +273,7 @@
         <article class="more-card" data-reveal style="--d: 200ms">
           <div class="frame is-compact"><img src="images/this-site/homepage.jpg" alt="This site's homepage, with the gumball machine beside the heading Hi, I'm Keady" width="1440" height="900" loading="lazy"></div>
           <h3 class="more-title">How this site was made</h3>
-          <p class="more-meta">2026 · HTML, CSS, JavaScript, Claude Code</p>
+          <p class="more-meta">2026 · HTML, CSS, JavaScript</p>
           <p class="more-desc">How I designed and built this portfolio, and why the gumball machine is the only color.</p>
           <p class="more-link"><a href="how-this-site-was-made.html">Read the story<span class="sr-only">: How this site was made</span></a></p>
         </article>
@@ -282,7 +292,7 @@
       </div>
       <div>
         <h2 class="section-title" id="contact-title" data-reveal style="--d: 150ms">Let's work together.</h2>
-        <p data-reveal style="--d: 250ms">I'm looking for UX and project management roles, remote or in New York's Capital Region. If that sounds like your team, let's talk.</p>
+        <p data-reveal style="--d: 250ms">I'm looking for UX and project management roles in Upstate NY or remote. If that sounds like your team, let's talk.</p>
         <div class="hero-actions" data-reveal style="--d: 350ms">
           <a class="btn" href="mailto:keadycvz@gmail.com">Email me</a>
           <a class="btn btn-outline" href="https://www.linkedin.com/in/keady-van-zandt/" target="_blank" rel="noopener">LinkedIn</a>
