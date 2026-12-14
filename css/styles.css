@@ -597,6 +597,8 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   transform: translate(-50%, -50%);
   transition: rotate .9s var(--ease-spring), scale var(--t-fast) ease-out;
 }
+/* See my work: a steady turn people can watch, instead of the quick springy spin */
+.knob.is-slow-turn { transition: rotate 1.3s cubic-bezier(.45, .05, .3, 1), scale var(--t-fast) ease-out; }
 .knob::before {
   content: "";
   position: absolute;
