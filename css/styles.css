@@ -519,17 +519,6 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   padding: 0;
   list-style: none;
 }
-/* "Open to ..." line under the intro */
-.availability {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin-top: var(--space-2);
-  font-size: var(--fs-small);
-  font-weight: var(--fw-strong);
-  color: var(--ink-soft);
-}
-.availability-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gum-green); }
 .roles li {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--pill);
