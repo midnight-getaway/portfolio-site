@@ -490,7 +490,8 @@
   // auto: the automatic first turn. The cards are already showing either way
   // (nobody waits for a gumball to see the work); each card bounces as its
   // gumball lands. Only a turn by hand scrolls the page to follow them.
-  function dropGumballs(auto) {
+  // followDelay: how long a turn by hand waits before the page follows the gumballs
+  function dropGumballs(auto, followDelay) {
     var svgBox = $("svg", machine).getBoundingClientRect();
     var scale = svgBox.width / 300;                         // SVG viewBox is 300 wide
     var startX = svgBox.left + window.scrollX + 150 * scale;
@@ -507,7 +508,7 @@
 
     // When someone turns the knob by hand, follow the gumballs down
     if (!auto) {
-      setTimeout(function () { scrollToCards(true); }, 450);
+      setTimeout(function () { scrollToCards(true); }, followDelay || 450);
     }
 
     function at(x, y, sx, sy) {
@@ -605,7 +606,7 @@
   }
 
   // A turn by hand (the knob, or "See my work"): the page follows the gumballs down
-  function handTurn() {
+  function handTurn(followDelay) {
     if (busy) { return; }
     setStore("kv-dropped", "1");   // they've seen the drop, so no automatic turn later
     turnKnob();
@@ -615,14 +616,24 @@
       return;
     }
     busy = true;
-    dropGumballs(false);
+    dropGumballs(false, followDelay);
   }
 
   if (knob && tray) {
-    knob.addEventListener("click", handTurn);
+    knob.addEventListener("click", function () { handTurn(); });
+  }
+
+  // Is the whole knob on screen (below the sticky header)?
+  function knobInView() {
+    var r = knob.getBoundingClientRect();
+    var top = header ? header.offsetHeight : 0;
+    return r.top >= top && r.bottom <= window.innerHeight;
   }
 
   // "See my work" turns the knob for you, then follows the gumballs to the cards.
+  // It waits until the knob has finished turning (.9s) before scrolling, so the
+  // turn is seen. If the knob is off screen (phones, where the machine sits under
+  // the button), it first brings the machine into view.
   // With reduced motion (or no knob) it stays a plain link to #work.
   var seeWork = document.getElementById("see-work");
   if (seeWork && knob && tray) {
@@ -631,8 +642,12 @@
       e.preventDefault();
       if (busy) {
         scrollToCards(true);   // a turn is already running: just go to the cards
+      } else if (knobInView()) {
+        handTurn(1100);
       } else {
-        handTurn();
+        busy = true;           // ignore extra clicks while the machine scrolls into view
+        machine.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function () { busy = false; handTurn(1100); }, 600);
       }
       // Keyboard users land in the work section, as the plain link would take them
       var work = document.getElementById("work");
