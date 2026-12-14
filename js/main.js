@@ -604,17 +604,42 @@
     }, 3000);
   }
 
+  // A turn by hand (the knob, or "See my work"): the page follows the gumballs down
+  function handTurn() {
+    if (busy) { return; }
+    setStore("kv-dropped", "1");   // they've seen the drop, so no automatic turn later
+    turnKnob();
+    showCards();
+    if (reduceMotion.matches) {
+      scrollToCards(false);
+      return;
+    }
+    busy = true;
+    dropGumballs(false);
+  }
+
   if (knob && tray) {
-    knob.addEventListener("click", function () {
-      if (busy) { return; }
-      turnKnob();
-      showCards();
-      if (reduceMotion.matches) {
-        scrollToCards(false);
-        return;
+    knob.addEventListener("click", handTurn);
+  }
+
+  // "See my work" turns the knob for you, then follows the gumballs to the cards.
+  // With reduced motion (or no knob) it stays a plain link to #work.
+  var seeWork = document.getElementById("see-work");
+  if (seeWork && knob && tray) {
+    seeWork.addEventListener("click", function (e) {
+      if (reduceMotion.matches) { return; }
+      e.preventDefault();
+      if (busy) {
+        scrollToCards(true);   // a turn is already running: just go to the cards
+      } else {
+        handTurn();
       }
-      busy = true;
-      dropGumballs(false);
+      // Keyboard users land in the work section, as the plain link would take them
+      var work = document.getElementById("work");
+      if (work) {
+        work.setAttribute("tabindex", "-1");
+        work.focus({ preventScroll: true });
+      }
     });
   }
 

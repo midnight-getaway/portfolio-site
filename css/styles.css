@@ -245,6 +245,8 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
+/* "See my work" moves focus to the whole work section; it isn't a control, so no ring */
+#work:focus { outline: none; }
 
 .sr-only {
   position: absolute;
