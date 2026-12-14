@@ -528,13 +528,6 @@ input, select, textarea { font-family: var(--font-body); font-size: var(--fs-bod
   letter-spacing: var(--ls-label);
   color: var(--ink);
 }
-.intro {
-  margin-top: var(--space-3);
-  color: var(--ink-soft);
-}
-/* The intro is two phrases that stay whole, so it breaks only between them.
-   Very narrow phones can wrap anywhere so nothing runs off the screen. */
-@media (min-width: 400px) { .nowrap { white-space: nowrap; } }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
